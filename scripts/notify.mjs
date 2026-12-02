@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { ROOT, DATA_PATH, readJSON, sleep, log } from "./lib.mjs";
-import { highlights, positionViews, realistic, isNewMoney } from "./derive.mjs";
+import { highlights, isNewMoney } from "./derive.mjs";
 
 const URL_PAGE = "https://lopushokbot.github.io/ru-deposits-dashboard/";
 const readEnv = p => Object.fromEntries((fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "").split("\n").map(x => x.match(/^([A-Z_]+)=(.*)$/)).filter(Boolean).map(m => [m[1], m[2].trim()]));
@@ -20,31 +20,17 @@ export function buildMessage(d) {
   const bank = Object.fromEntries(d.banks.map(b => [b.id, b.name]));
   const byId = Object.fromEntries(d.products.map(p => [p.id, p]));
   const hl = d.highlights?.length ? d.highlights : highlights(d);
-  const pv = d.positionViews?.length ? d.positionViews : positionViews(d);
-  const bs = hl.find(h => h.kind === "savings");
   const L = [];
   L.push(`<b>Вклады и накопительные · ${dRu(d.date)}</b>`);
   L.push(`Ключевая ${pct(d.keyRate.value)} · RUSFAR ${pct(d.rusfar.value)}`);
 
-  L.push("", "<b>Мои позиции</b>");
-  const funds = [];
-  for (const v of pv) {
-    const pos = d.positions.find(p => p.id === v.id);
-    if (v.kind === "fund") { funds.push(`${v.ticker} ${pct(v.current, 1)}`); continue; }
-    const s = byId[v.productId];
-    let line = `• ${esc(pos.label)} — ${pct(v.current)}`;
-    if (s && v.userRate != null && v.userRate > s.rate + 0.01) line += ` (в тарифе ${esc(s.tierName)} сейчас ${pct(s.rate)})`;
-    else if (s && v.userRate != null && v.userRate - v.guaranteed > 0.25) line += ` (без условий ${pct(v.guaranteed)})`;
-    if (bs && bs.id !== v.productId && bs.rate - v.current >= 0.25) line += `\n   ↳ выгоднее без условий: ${esc(bank[byId[bs.id].bank])} «${esc(byId[bs.id].name)}» ${pct(bs.rate)}`;
-    L.push(line);
-  }
-  if (funds.length) L.push(`• Фонды, за 30 дн.: ${funds.join(" · ")}`);
 
   L.push("", "<b>Интересное на рынке</b>");
   hl.forEach((h, i) => {
     const p = byId[h.id];
     if (!p) return;
-    const tag = h.kind === "savings" ? "накопительный, без условий" : [months(h.term), isNewMoney(p) ? "новые деньги" : null, p.limits?.[h.term] || null].filter(Boolean).join(" · ");
+    const pb = p.tier === "private" ? `только Private${p.minAmount >= 1e6 ? `, от ${(p.minAmount / 1e6).toLocaleString("ru-RU")} млн ₽` : ""}` : null;
+    const tag = h.kind === "savings" ? ["накопительный, без условий", pb].filter(Boolean).join(" · ") : [months(h.term), isNewMoney(p) ? "новые деньги" : null, p.limits?.[h.term] || null, pb].filter(Boolean).join(" · ");
     L.push(`${i + 1}. ${esc(bank[p.bank])} «${esc(p.name)}» — <b>${pct(h.rate)}</b> · ${esc(tag)}`);
   });
 

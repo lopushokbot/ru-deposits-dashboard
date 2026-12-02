@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Вклады и накопительные счета · премиум</title>
-<meta name="description" content="Ставки по вкладам до 12 месяцев и накопительным счетам для премиальных клиентов Сбера, ВТБ, Т-Банка, Альфы, Газпромбанка и ПСБ. Обновляется каждый день.">
+<title>Вклады и накопительные счета · премиум и Private</title>
+<meta name="description" content="Ставки по вкладам до 12 месяцев и накопительным счетам для премиальных клиентов и Private Banking Сбера, ВТБ, Т-Банка, Альфы, Газпромбанка и ПСБ. Обновляется каждый день.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Cpath d='M14 44 L26 32 L36 38 L50 20' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,17 +76,7 @@ section { padding: 32px 0; }
 .kv dd { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
 .kv .src dd { color: var(--ink-2); font-weight: 400; }
 
-/* ---------- Positions ---------- */
-.pos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-@media (max-width: 960px) { .pos-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .pos-grid { grid-template-columns: 1fr; } }
-.pos .bankline { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-.pos .kind { margin-left: auto; font-size: 11px; letter-spacing: 0.05em; }
-.pos .verdict { margin-top: 12px; font-size: 13.5px; line-height: 1.5; padding: 10px 12px; border-radius: 10px; background: var(--accent-softer); color: var(--ink-2); }
-.pos .verdict b { color: var(--ink); font-weight: 600; }
-.pos .verdict.ok { background: transparent; padding: 10px 0 0; border-top: 1px solid var(--hairline); border-radius: 0; }
-.pos .flag { margin-top: 10px; font-size: 12.5px; color: var(--bad); line-height: 1.5; }
 
 /* ---------- Highlights ---------- */
 .hl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -103,6 +93,8 @@ section { padding: 32px 0; }
 .badge { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1.5px 6px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
 .badge.grey { color: var(--muted); background: var(--grid); }
 .badge.warn { color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.badge.pb { color: var(--card); background: var(--ink); }
+.pnote { font-size: 12.5px; color: var(--muted); }
 .badge:first-child { margin-left: 0; }
 
 /* ---------- Controls ---------- */
@@ -194,9 +186,9 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 <body>
 
 <header class="wrap">
-  <div class="eyebrow">Сбережения · премиальное обслуживание</div>
+  <div class="eyebrow">Сбережения · премиальное обслуживание и Private Banking</div>
   <h1>Вклады и накопительные счета</h1>
-  <p class="sub">Шесть банков — <strong>Сбер, ВТБ, Т-Банк, Альфа, Газпромбанк, ПСБ</strong> — по ставкам для премиальных клиентов. Вклады до 12 месяцев, основной фокус на 2–6 месяцах.</p>
+  <p class="sub">Шесть банков — <strong>Сбер, ВТБ, Т-Банк, Альфа, Газпромбанк, ПСБ</strong> — по ставкам для премиальных клиентов и клиентов Private Banking. Вклады до 12 месяцев, основной фокус на 2–6 месяцах.</p>
   <p class="stamp" id="stamp">Загружаем ставки…</p>
 </header>
 
@@ -209,11 +201,6 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
     <div class="tiles" id="tiles"></div>
   </section>
 
-  <section class="fade">
-    <h2 class="section-title">Мои позиции</h2>
-    <p class="section-sub" id="pos-sub"></p>
-    <div class="pos-grid" id="positions"></div>
-  </section>
 
   <section class="fade">
     <h2 class="section-title">Интересное на рынке</h2>
@@ -226,6 +213,7 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
       <h2 class="section-title">Лучшая ставка по сроку</h2>
       <p class="section-sub">Максимальная ставка каждого банка на каждый срок среди его вкладов. Пунктир — ключевая ставка ЦБ.</p>
       <div class="controls">
+        <div class="seg seg-tier"><button data-v="all" class="on">Все уровни</button><button data-v="premium">Премиум</button><button data-v="private">Private</button></div>
         <label class="chk"><input type="checkbox" id="c-nonew"> Без условия «новых денег»</label>
         <label class="chk"><input type="checkbox" id="c-nofloat"> Без плавающих ставок</label>
       </div>
@@ -242,17 +230,19 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
       <div class="controls">
         <div class="seg" id="seg-terms"><button data-v="all" class="on">Все сроки</button><button data-v="focus">2–6 мес</button></div>
         <div class="seg" id="seg-view"><button data-v="bank" class="on">По банкам</button><button data-v="flat">Единый рейтинг</button></div>
+        <div class="seg seg-tier"><button data-v="all" class="on">Все уровни</button><button data-v="premium">Премиум</button><button data-v="private">Private</button></div>
         <label class="chk"><input type="checkbox" id="t-nonew"> Без «новых денег»</label>
         <label class="chk"><input type="checkbox" id="t-nofloat"> Без плавающих</label>
         <label class="chk"><input type="checkbox" id="t-notopup"> Скрыть с пополнением</label>
       </div>
       <div class="table-scroll"><table class="dep" id="dep"></table></div>
-      <p class="legend-inline"><span class="badge">новые деньги</span>ставка только на прирост средств в банке · <span class="badge grey">до</span>с надбавкой за уровень обслуживания · <span class="badge grey">плав.</span>привязана к ключевой ставке · <span class="badge warn">акция</span>временное предложение · <b style="color:var(--accent)">синим</b> — лучшая ставка на срок.</p>
+      <p class="legend-inline"><span class="badge">новые деньги</span>ставка только на прирост средств в банке · <span class="badge grey">до</span>с надбавкой за уровень обслуживания · <span class="badge grey">плав.</span>привязана к ключевой ставке · <span class="badge warn">акция</span>временное предложение · <span class="badge pb">Private</span>только для клиентов Private Banking (у многих — от 5 млн ₽) · <b style="color:var(--accent)">синим</b> — лучшая ставка на срок.</p>
     </div>
 
     <div class="card">
       <h2 class="section-title">Накопительные счета</h2>
       <p class="section-sub">«Без условий» — что премиальный клиент получает после окончания промо-периода, без трат по карте, инвестиций и зарплаты в банке. «Максимум» — со всеми надбавками.</p>
+      <div class="controls"><div class="seg seg-tier"><button data-v="all" class="on">Все уровни</button><button data-v="premium">Премиум</button><button data-v="private">Private</button></div></div>
       <div class="table-scroll"><table class="sav" id="sav"></table></div>
     </div>
 
@@ -294,10 +284,13 @@ const termLbl = m => `${m} мес`;
 const termsWord = m => m === 1 ? "1 месяц" : m < 5 ? `${m} месяца` : `${m} месяцев`;
 
 let DATA, BANK = {}, SLOT = {};
-const STATE = { chartNoNew: false, chartNoFloat: false, hidden: new Set(), terms: "all", view: "bank", noNew: false, noFloat: false, noTopup: false, sort: null };
+const STATE = { tier: "all", chartNoNew: false, chartNoFloat: false, hidden: new Set(), terms: "all", view: "bank", noNew: false, noFloat: false, noTopup: false, sort: null };
 
 const isNewMoney = p => /нов(ые|ых) деньг/i.test(p.variant || "");
 const hasTopup = p => p.topup && !/^нет$/i.test(p.topup);
+const tierOk = p => STATE.tier === "all" || p.tier === "both" || p.tier === STATE.tier;
+const pbBadge = p => p.tier === "private" ? `<span class="badge pb">Private</span>` : "";
+const payoutLbl = (p, short) => p.payout === "monthly" ? (short ? "ежемес." : "выплата ежемесячно") : p.payout === "upfront" ? (short ? "сразу" : "проценты в день открытия") : (short ? "в конце" : "выплата в конце срока");
 const isNewProduct = p => { const s = DATA.seen?.[p.id]; return s && s !== "baseline" && (Date.parse(DATA.date) - Date.parse(s)) / 864e5 <= 21; };
 const deposits = () => DATA.products.filter(p => p.type === "deposit");
 const savings = () => DATA.products.filter(p => p.type === "savings");
@@ -319,18 +312,7 @@ function bestDeposit(terms, filter = () => true, exclude = new Set()) {
 }
 const realistic = s => s.guaranteed ?? s.rate;
 function bestSavings(exclude = new Set()) {
-  return savings().filter(s => !exclude.has(s.id)).sort((a, b) => realistic(b) - realistic(a))[0];
-}
-function positionView(pos) {
-  if (pos.kind === "fund") {
-    const f = DATA.funds.find(x => x.ticker === pos.ticker);
-    return { pos, fund: f, current: f?.y30 ?? null };
-  }
-  const m = pos.match || {};
-  const cand = savings().filter(s => s.bank === m.bank && (!m.tier || s.tier === m.tier));
-  const s = cand[0];
-  const others = savings().filter(x => x.bank === m.bank && x !== s);
-  return { pos, product: s, others, current: s ? realistic(s) : null };
+  return savings().filter(s => !exclude.has(s.id)).sort((a, b) => realistic(b) - realistic(a) || (a.tier === "private") - (b.tier === "private"))[0];
 }
 
 /* ================= Tooltip ================= */
@@ -361,7 +343,7 @@ function productTT(p, m) {
     if (p.spreads?.[m] != null) lines.push(`<div class="tt-line"><span>Спред к ключевой</span><b>${pp(p.spreads[m])}</b></div>`);
     if (p.limits?.[m]) lines.push(`<div class="tt-line"><span>Лимит</span><b>${esc(p.limits[m])}</b></div>`);
   }
-  const meta = [p.payout === "monthly" ? "выплата ежемесячно" : "выплата в конце срока", p.topup && `пополнение: ${p.topup}`, p.withdraw && `снятие: ${p.withdraw}`, p.minAmount && `от ${rubM(p.minAmount)}`].filter(Boolean).join(" · ");
+  const meta = [payoutLbl(p), p.topup && `пополнение: ${p.topup}`, p.withdraw && `снятие: ${p.withdraw}`, p.minAmount && `от ${rubM(p.minAmount)}`].filter(Boolean).join(" · ");
   lines.push(`<div class="tt-note">${esc(meta)}</div>`);
   if (p.note) lines.push(`<div class="tt-note">${esc(p.note)}</div>`);
   if (p.stale) lines.push(`<div class="tt-note" style="color:var(--bad)">Данные с ${esc(dRu(DATA.status[p.bank]?.lastOk))} — последнее обновление банка не удалось</div>`);
@@ -374,7 +356,7 @@ function renderStamp() {
   const bad = st.filter(([, s]) => !s.ok);
   const upd = new Date(DATA.updated).toLocaleString("ru-RU", { timeZone: "Europe/Moscow", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   const warn = bad.length ? ` · <span class="warn">не обновились: ${bad.map(([b]) => esc(bankName(b))).join(", ")}</span>` : "";
-  document.getElementById("stamp").innerHTML = `<strong>Обновлено ${upd} МСК</strong> · расчётная сумма ${rubM(DATA.refAmount)} · обновляется каждое утро${warn}`;
+  document.getElementById("stamp").innerHTML = `<strong>Обновлено ${upd} МСК</strong> · расчётная сумма ${rubM(DATA.refAmount)} · обновляется раз в неделю, по четвергам${warn}`;
   document.getElementById("footer").textContent = `Вклады и накопительные счета · ${upd} МСК · Не является инвестиционной рекомендацией`;
 }
 
@@ -405,65 +387,8 @@ function renderTiles() {
   el.innerHTML = t.join(""); bindTT(el);
 }
 
-function renderPositions() {
-  const k = DATA.keyRate.value;
-  const bs = bestSavings();
-  const b3 = bestDeposit([2, 3]);
-  const views = DATA.positions.map(positionView);
-  document.getElementById("pos-sub").textContent = "Для накопительных счетов — ваша ставка рядом с публичной ставкой банка; для фондов — фактическая доходность пая. Внизу каждой карточки — есть ли сейчас вариант лучше при той же ликвидности.";
-  const html = views.map(v => {
-    const P = v.pos;
-    const head = `<div class="bankline"><span class="dot" style="background:${color(P.bank)}"></span>${esc(bankName(P.bank))}<span class="kind">${P.kind === "fund" ? "БПИФ" : "Накопительный"}</span></div>`;
-    if (P.kind === "fund") {
-      const f = v.fund;
-      if (!f) return `<div class="tile pos">${head}<div class="name">${esc(P.label)}</div><div class="value">—</div></div>`;
-      const alt = bs && realistic(bs) - (f.y30 ?? 0) >= 0.5 ? bs : null;
-      return `<div class="tile pos">${head}
-        <div class="name">${esc(f.name)} · ${esc(f.ticker)}</div>
-        <div class="value">${nf(f.y30, 1, 1)}<small>%</small></div>
-        <div class="context">Доходность за 30 дней, годовых</div>
-        <dl class="kv">
-          <div><dt>За 7 дней</dt><dd>${pct(f.y7, 1, 1)}</dd></div>
-          <div><dt>За 90 дней</dt><dd>${pct(f.y90, 1, 1)}</dd></div>
-          <div class="src"><dt>К RUSFAR (30 дн.)</dt><dd>${pp(f.y30 - DATA.rusfar.avg30)}</dd></div>
-          <div class="src"><dt>Пай</dt><dd>${nf(f.price, 2, 4)} ₽ · ${dRu(f.date, { day: "numeric", month: "short" })}</dd></div>
-        </dl>
-        ${alt ? `<div class="verdict">Накопительный <b>${esc(bankName(alt.bank))} «${esc(alt.name)}»</b> без условий даёт <b>${pct(realistic(alt))}</b> — ${pp(realistic(alt) - f.y30)} к фонду.</div>`
-              : `<div class="verdict ok">На уровне рынка: ${pp(f.y30 - k)} к ключевой. Лучший накопительный без условий — ${pct(realistic(bs))} (${esc(bankName(bs.bank))}).</div>`}
-        ${f.stale ? `<div class="flag">Цена не обновилась: ${esc(f.error || "")}</div>` : ""}
-      </div>`;
-    }
-    const s = v.product;
-    if (!s) return `<div class="tile pos">${head}<div class="name">${esc(P.label)}</div><div class="value">—</div><div class="flag">Продукт банка не найден в данных</div></div>`;
-    const tierAlt = v.others.map(o => `${esc(o.tierName)} — ${pct(o.rate)}`).join(", ");
-    const gap = P.userRate != null ? P.userRate - realistic(s) : 0;
-    let flag = "";
-    if (P.userRate != null && P.userRate > s.rate + 0.01) flag = `Публичная ставка ${esc(s.tierName)} — ${pct(s.rate)}${tierAlt ? ` (${tierAlt})` : ""}. ${pct(P.userRate)} нет в текущих тарифах — вероятно, персональное предложение или старый тариф; проверьте в приложении.`;
-    else if (P.userRate != null && gap > 0.25) flag = `${pct(P.userRate)} — это ${s.promoRate ? "приветственная ставка или " : ""}ставка со всеми надбавками. Без условий ${esc(s.tierName)} получает ${pct(realistic(s))}.`;
-    const mine = P.userRate ?? realistic(s);
-    const alt = bs && bs.id !== s.id && realistic(bs) - mine >= 0.25 ? bs : null;
-    return `<div class="tile pos" data-tt="${esc(`<div class="tt-title">${esc(s.name)}</div><div class="tt-note">${esc(s.conditions || "")}</div>`)}">${head}
-      <div class="name">${esc(P.label)}</div>
-      <div class="value">${nf(mine, 1, 2)}<small>%</small></div>
-      <div class="context">${P.userRate != null ? "Ваша ставка" : "Ставка без условий"}</div>
-      <dl class="kv">
-        <div><dt>Без условий (${esc(s.tierName)})</dt><dd>${pct(realistic(s))}</dd></div>
-        <div><dt>Максимум</dt><dd>${pct(s.rate)}</dd></div>
-        <div class="src"><dt>К ключевой</dt><dd>${pp(mine - k)}</dd></div>
-        <div class="src"><dt>Начисление</dt><dd>${esc((s.accrual || "").split(",")[0].replace(/^на /, ""))}</dd></div>
-      </dl>
-      ${flag ? `<div class="flag">${flag}</div>` : ""}
-      ${alt ? `<div class="verdict">Выгоднее без условий: <b>${esc(bankName(alt.bank))} «${esc(alt.name)}» — ${pct(realistic(alt))}</b> (${pp(realistic(alt) - mine)}).${b3 ? ` Если деньги не нужны 2–3 месяца — вклад до ${pct(b3.rate)} (${esc(bankName(b3.p.bank))}).` : ""}</div>`
-            : `<div class="verdict ok">Сильнее любого накопительного без условий на рынке (${pct(realistic(bs))}).</div>`}
-    </div>`;
-  });
-  const el = document.getElementById("positions");
-  el.innerHTML = html.join(""); bindTT(el);
-}
-
 function renderHighlights() {
   const used = new Set(), k = DATA.keyRate.value;
-  const myBest = Math.max(...DATA.positions.map(positionView).map(v => v.pos.userRate ?? v.current ?? 0));
   // picks are computed once in scripts/derive.mjs (same list goes to Telegram); fallback for older data.json
   const byId = id => DATA.products.find(p => p.id === id);
   let cards, s;
@@ -481,27 +406,27 @@ function renderHighlights() {
   }
   const html = cards.map(c => {
     const p = c.p;
-    const badges = [isNewMoney(p) && `<span class="badge">новые деньги</span>`, p.upTo && `<span class="badge grey">до</span>`, p.promo && `<span class="badge warn">акция</span>`, isNewProduct(p) && `<span class="badge">новинка</span>`].filter(Boolean).join("");
+    const badges = [pbBadge(p), isNewMoney(p) && `<span class="badge">новые деньги</span>`, p.upTo && `<span class="badge grey">до</span>`, p.promo && `<span class="badge warn">акция</span>`, isNewProduct(p) && `<span class="badge">новинка</span>`].filter(Boolean).join("");
     return `<div class="tile hl" data-tt="${esc(productTT(p, c.term))}">
       <div class="label">${esc(c.title)}</div>
       <div class="name"><span class="dot" style="display:inline-block;background:${color(p.bank)};margin-right:6px"></span>${esc(bankName(p.bank))} · ${esc(p.name)}</div>
       <div class="value">${nf(c.rate, 1, 2)}<small>%</small></div>
       <div class="context">${termsWord(c.term)} · ${esc(p.variant)} ${badges}</div>
       <div class="why">${esc(c.why)}</div>
-      <div class="cond">${esc([p.payout === "monthly" ? "Выплата ежемесячно" : "Выплата в конце срока", p.minAmount && `от ${rubM(p.minAmount)}`, p.limits?.[c.term]].filter(Boolean).join(" · "))}</div>
+      <div class="cond">${esc([payoutLbl(p).replace(/^./, c => c.toUpperCase()), p.minAmount && `от ${rubM(p.minAmount)}`, p.limits?.[c.term], p.tierName].filter(Boolean).join(" · "))}</div>
       <div class="spacer"></div>
-      <div class="cmp">${pp(c.rate - k)} к ключевой · <b class="${c.rate - myBest < 0 ? "neg" : ""}">${pp(c.rate - myBest)}</b> к вашей лучшей позиции</div>
+      <div class="cmp">${pp(c.rate - k)} к ключевой</div>
     </div>`;
   });
   if (s) html.push(`<div class="tile hl" data-tt="${esc(`<div class="tt-title">${esc(bankName(s.bank))} · ${esc(s.name)}</div><div class="tt-note">${esc(s.conditions || "")}</div>`)}">
       <div class="label">Накопительный без условий</div>
       <div class="name"><span class="dot" style="display:inline-block;background:${color(s.bank)};margin-right:6px"></span>${esc(bankName(s.bank))} · ${esc(s.name)}</div>
       <div class="value">${nf(realistic(s), 1, 2)}<small>%</small></div>
-      <div class="context">${esc(s.accrual || "")}</div>
+      <div class="context">${esc(s.accrual || "")} ${pbBadge(s)}</div>
       <div class="why">Деньги доступны в любой день, без трат по карте и промо-периодов.</div>
       <div class="cond">${esc(s.conditions || "")}</div>
       <div class="spacer"></div>
-      <div class="cmp">${pp(realistic(s) - k)} к ключевой · <b class="${realistic(s) - myBest < 0 ? "neg" : ""}">${pp(realistic(s) - myBest)}</b> к вашей лучшей позиции</div>
+      <div class="cmp">${pp(realistic(s) - k)} к ключевой</div>
     </div>`);
   const el = document.getElementById("highlights");
   el.innerHTML = html.join(""); bindTT(el);
@@ -509,7 +434,7 @@ function renderHighlights() {
 
 /* ---------- Chart ---------- */
 function chartSeries() {
-  const f = p => (!STATE.chartNoNew || !isNewMoney(p)) && (!STATE.chartNoFloat || !p.floating);
+  const f = p => tierOk(p) && (!STATE.chartNoNew || !isNewMoney(p)) && (!STATE.chartNoFloat || !p.floating);
   return DATA.banks.map(b => {
     const pts = DATA.terms.map(m => {
       const best = bestDeposit([m], p => p.bank === b.id && f(p));
@@ -572,27 +497,27 @@ function renderChart() {
 
 /* ---------- Deposits table ---------- */
 function depRows() {
-  return deposits().filter(p => (!STATE.noNew || !isNewMoney(p)) && (!STATE.noFloat || !p.floating) && (!STATE.noTopup || !hasTopup(p)));
+  return deposits().filter(p => tierOk(p) && (!STATE.noNew || !isNewMoney(p)) && (!STATE.noFloat || !p.floating) && (!STATE.noTopup || !hasTopup(p)));
 }
 function renderDeposits() {
   const terms = STATE.terms === "focus" ? DATA.focusTerms : DATA.terms;
   let rows = depRows();
   const best = Object.fromEntries(terms.map(m => [m, Math.max(...rows.map(p => p.rates[m] ?? -1))]));
   const tableBest = p => Math.max(...terms.map(m => p.rates[m] ?? -1));
-  document.getElementById("dep-sub").innerHTML = `Ставки для премиальных клиентов при сумме <b>${rubM(DATA.refAmount)}</b>, выплата в конце срока, открытие онлайн, если не указано иное. Колонки <b>2–6 мес</b> выделены. Наведите на ставку — условия, ставка без надбавок и лимиты.`;
+  document.getElementById("dep-sub").innerHTML = `Ставки для премиальных клиентов и Private Banking при сумме <b>${rubM(DATA.refAmount)}</b> (у Private-вкладов — от их минимальной суммы, см. колонку «Сумма от»), выплата в конце срока, открытие онлайн, если не указано иное. Под названием — для какого уровня обслуживания ставка. Колонки <b>2–6 мес</b> выделены. Наведите на ставку — условия, ставка без надбавок и лимиты.`;
   const sortTerm = STATE.sort;
   const cmp = (a, b) => sortTerm ? (b.rates[sortTerm] ?? -1) - (a.rates[sortTerm] ?? -1) : tableBest(b) - tableBest(a);
   const head = `<thead><tr><th>${STATE.view === "flat" ? "Банк · вклад" : "Вклад"}</th>${terms.map(m => `<th class="sortable ${DATA.focusTerms.includes(m) ? "focus" : ""} ${sortTerm === m ? "sorted" : ""}" data-m="${m}">${termLbl(m)}<span class="arrow">▼</span></th>`).join("")}<th>Выплата</th><th>Сумма от</th></tr></thead>`;
   const rowHtml = (p, showBank) => {
-    const badges = [isNewMoney(p) && `<span class="badge">новые деньги</span>`, p.upTo && `<span class="badge grey">до</span>`, p.floating && `<span class="badge grey">плав.</span>`, p.promo && `<span class="badge warn">акция</span>`, isNewProduct(p) && `<span class="badge">новинка</span>`, p.stale && `<span class="badge warn">устарело</span>`].filter(Boolean).join("");
+    const badges = [pbBadge(p), isNewMoney(p) && `<span class="badge">новые деньги</span>`, p.upTo && `<span class="badge grey">до</span>`, p.floating && `<span class="badge grey">плав.</span>`, p.promo && `<span class="badge warn">акция</span>`, isNewProduct(p) && `<span class="badge">новинка</span>`, p.stale && `<span class="badge warn">устарело</span>`].filter(Boolean).join("");
     const cells = terms.map(m => {
       const r = p.rates[m], foc = DATA.focusTerms.includes(m) ? " focus" : "";
       if (r == null) return `<td class="na${foc}">—</td>`;
       const cls = Math.abs(r - best[m]) < 1e-9 ? " best" : "";
       return `<td class="${foc}${cls}" data-tt="${esc(productTT(p, m))}">${nf(r, 1, 2)}</td>`;
     }).join("");
-    return `<tr class="${p.stale ? "stale" : ""}"><td><div class="pn"><span class="p1">${showBank ? `<span class="dot" style="display:inline-block;background:${color(p.bank)};margin-right:7px;vertical-align:1px"></span>${esc(bankName(p.bank))} · ` : ""}${esc(p.name)}</span><span class="p2">${esc(p.variant || "")}${p.tierName && showBank ? " · " + esc(p.tierName) : ""} ${badges}</span></div></td>${cells}
-      <td class="na" style="color:var(--ink-2)">${p.payout === "monthly" ? "ежемес." : "в конце"}</td><td class="na" style="color:var(--ink-2)">${p.minAmount ? rubM(p.minAmount) : "—"}</td></tr>`;
+    return `<tr class="${p.stale ? "stale" : ""}"><td><div class="pn"><span class="p1">${showBank ? `<span class="dot" style="display:inline-block;background:${color(p.bank)};margin-right:7px;vertical-align:1px"></span>${esc(bankName(p.bank))} · ` : ""}${esc(p.name)}</span><span class="p2">${esc(p.variant || "")}${p.tierName ? " · " + esc(p.tierName) : ""} ${badges}</span></div></td>${cells}
+      <td class="na" style="color:var(--ink-2)">${payoutLbl(p, true)}</td><td class="na" style="color:var(--ink-2)">${p.minAmount ? rubM(p.minAmount) : "—"}</td></tr>`;
   };
   let body = "";
   if (STATE.view === "flat") body = rows.filter(p => terms.some(m => p.rates[m] != null)).sort(cmp).map(p => rowHtml(p, true)).join("");
@@ -600,9 +525,10 @@ function renderDeposits() {
     const items = rows.filter(p => p.bank === b.id).sort(cmp);
     const st = DATA.status[b.id];
     if (!items.length && !st) continue;
-    const tiers = [...new Set(items.map(p => p.tierName))].join(" · ") || b.tiers;
+    const tiers = b.tiers;
     body += `<tr class="grp"><td colspan="${terms.length + 3}"><span class="dot" style="background:${color(b.id)}"></span><span class="gname">${esc(b.full)}</span><span class="gtier">${esc(tiers)}${st && !st.ok ? ` · <span style="color:var(--bad)">не обновилось, данные с ${esc(dRu(st.lastOk))}</span>` : ""}</span></td></tr>`;
-    body += items.map(p => rowHtml(p, false)).join("") || `<tr><td colspan="${terms.length + 3}" class="na" style="text-align:left">Нет вкладов по выбранным фильтрам</td></tr>`;
+    const pn = STATE.tier !== "premium" && b.privateNote ? `<tr><td colspan="${terms.length + 3}" class="pnote">${esc(b.privateNote)}</td></tr>` : "";
+    body += (items.map(p => rowHtml(p, false)).join("") || `<tr><td colspan="${terms.length + 3}" class="na" style="text-align:left">Нет вкладов по выбранным фильтрам</td></tr>`) + pn;
   }
   const el = document.getElementById("dep");
   el.innerHTML = head + `<tbody>${body}</tbody>`;
@@ -611,12 +537,11 @@ function renderDeposits() {
 }
 
 function renderSavings() {
-  const list = savings().slice().sort((a, b) => realistic(b) - realistic(a));
+  const list = savings().filter(tierOk).sort((a, b) => realistic(b) - realistic(a));
   const bestG = Math.max(...list.map(realistic)), bestMax = Math.max(...list.map(s => s.rate));
-  const mine = new Set(DATA.positions.filter(p => p.kind === "savings").map(p => positionView(p).product?.id));
   const head = `<thead><tr><th>Банк · счёт</th><th>Без условий</th><th>Максимум</th><th>Промо</th><th style="text-align:left">Начисление</th><th style="text-align:left">Условия</th></tr></thead>`;
   const body = list.map(s => `<tr class="${s.stale ? "stale" : ""}">
-    <td><div class="pn"><span class="p1"><span class="dot" style="display:inline-block;background:${color(s.bank)};margin-right:7px;vertical-align:1px"></span>${esc(bankName(s.bank))} · ${esc(s.name)}</span><span class="p2">${esc(s.tierName)}${mine.has(s.id) ? ` <span class="badge">ваш</span>` : ""}${s.newClientsOnly ? ` <span class="badge grey">новым клиентам</span>` : ""}${s.stale ? ` <span class="badge warn">устарело</span>` : ""}${s.upcoming ? ` <span class="badge warn">${esc(s.upcoming)}</span>` : ""}</span></div></td>
+    <td><div class="pn"><span class="p1"><span class="dot" style="display:inline-block;background:${color(s.bank)};margin-right:7px;vertical-align:1px"></span>${esc(bankName(s.bank))} · ${esc(s.name)}</span><span class="p2">${esc(s.tierName)} ${pbBadge(s)}${s.newClientsOnly ? ` <span class="badge grey">новым клиентам</span>` : ""}${s.stale ? ` <span class="badge warn">устарело</span>` : ""}${s.upcoming ? ` <span class="badge warn">${esc(s.upcoming)}</span>` : ""}</span></div></td>
     <td class="${Math.abs(realistic(s) - bestG) < 1e-9 ? "best" : "top"}">${pct(realistic(s))}</td>
     <td class="${Math.abs(s.rate - bestMax) < 1e-9 ? "best" : ""}">${pct(s.rate)}</td>
     <td class="na">${s.promoRate && s.promoRate > realistic(s) ? `${pct(s.promoRate)}<span class="mini">${s.promoMonths ? termsWord(s.promoMonths) : ""}</span>` : "—"}</td>
@@ -626,13 +551,12 @@ function renderSavings() {
 }
 
 function renderFunds() {
-  const mine = new Set(DATA.positions.filter(p => p.kind === "fund").map(p => p.ticker));
   const list = DATA.funds.slice().sort((a, b) => (b.y30 ?? 0) - (a.y30 ?? 0));
   const best = k => Math.max(...list.map(f => f[k] ?? -1));
   const b7 = best("y7"), b30 = best("y30"), b90 = best("y90");
   const head = `<thead><tr><th>Фонд</th><th>Пай, ₽</th><th>7 дней</th><th>30 дней</th><th>90 дней</th><th>К RUSFAR, 30 дн.</th><th>Оборот в день</th></tr></thead>`;
   const body = list.map(f => `<tr class="${f.stale ? "stale" : ""}">
-    <td><div class="pn"><span class="p1"><span class="dot" style="display:inline-block;background:${color(f.bank)};margin-right:7px;vertical-align:1px"></span>${esc(f.ticker)} · ${esc(f.name)}</span><span class="p2">${esc(f.manager)}${mine.has(f.ticker) ? ` <span class="badge">ваш</span>` : ""}</span></div></td>
+    <td><div class="pn"><span class="p1"><span class="dot" style="display:inline-block;background:${color(f.bank)};margin-right:7px;vertical-align:1px"></span>${esc(f.ticker)} · ${esc(f.name)}</span><span class="p2">${esc(f.manager)}</span></div></td>
     <td>${nf(f.price, 2, 4)}<span class="mini">${dRu(f.date, { day: "numeric", month: "short" })}</span></td>
     <td class="${f.y7 === b7 ? "best" : ""}">${pct(f.y7, 1, 1)}</td><td class="${f.y30 === b30 ? "best" : "top"}">${pct(f.y30, 1, 1)}</td><td class="${f.y90 === b90 ? "best" : ""}">${pct(f.y90, 1, 1)}</td>
     <td class="${f.y30 - DATA.rusfar.avg30 >= 0 ? "" : "na"}">${pp(f.y30 - DATA.rusfar.avg30)}</td>
@@ -654,9 +578,9 @@ function renderSources() {
     sber: "Листовка «Вклады и счета для премиальных клиентов» (PDF), распознаётся OCR",
     vtb: "Сборник тарифов по вкладам (XLSX) с vtb.ru",
     tbank: "Публичный API tbank.ru: СмартВклад и Накопительный счёт",
-    alfa: "Сайт alfabank.ru",
+    alfa: "Сборник тарифов Альфа-Банка (PDF), вносится вручную; А-Клуб — из того же сборника",
     gpb: "JSON-бэкенд gazprombank.ru: калькуляторы вкладов и счета",
-    psb: "Таблицы ставок на страницах psbank.ru",
+    psb: "Таблицы ставок на страницах psbank.ru; Private Banking — PDF-условия по вкладам и счёту «ПСБ Капитал»",
   };
   document.getElementById("sources").innerHTML = DATA.banks.map(b => {
     const s = DATA.status[b.id] || {};
@@ -666,12 +590,11 @@ function renderSources() {
       ${s.ok ? (s.warnings ? `<span class="m" style="color:var(--bad)">Частично: ${esc(s.warnings.join("; "))}</span>` : "") : `<span class="m" style="color:var(--bad)">${esc(s.error || "")}${s.lastOk ? ` · показаны данные с ${esc(dRu(s.lastOk))}` : ""}</span>`}</div>`;
   }).join("") + `<div class="src-item"><b>Ключевая ставка</b> · cbr.ru<span class="m">RUSFAR и цены фондов — ISS Московской биржи</span></div>`;
   const notes = [
-    `<b>Премиальный уровень.</b> Сбер — СберПервый; ВТБ — Привилегия (с надбавкой уровня «Изумруд» программы «Расти с ВТБ»); Т-Банк — Premium и Private (на вклады надбавки за уровень сейчас нет, на накопительный счёт — есть); Альфа — Премиум и Alfa Only; Газпромбанк — Премиум (+3 п.п. на «В Плюсе»); ПСБ — Orange Premium Club (отдельной сетки по вкладам нет, действуют публичные ставки).`,
+    `<b>Уровни обслуживания.</b> Для каждого банка — премиальный уровень и Private Banking, если у банка для него свои ставки. Сбер — СберПервый (уровни 4–5 «Премиального обслуживания») и Sber Private Banking (уровень 6: больше надбавка по СберВкладу и «Управляй»). ВТБ — Привилегия (с уровнем «Изумруд» «Расти с ВТБ») и Private Banking (сегмент ВИП = пакет «Прайм +»: своя надбавка за новые деньги, по счёту — лимит 30 млн ₽ и надбавка «Private Banking»). Т-Банк — Premium и Private (на вклады надбавки за уровень нет, на накопительный счёт — есть). Альфа — Alfa Only и А-Клуб (свои ставки по «Новым деньгам», «Ключевому» и вклад только для А-Клуба от 5 млн ₽). Газпромбанк — Премиум (+3 п.п. на «В Плюсе»); по Private публичной сетки нет. ПСБ — публичные ставки (они же для Orange Premium Club) и отдельная линейка вкладов и счёт «ПСБ Капитал» для Private Banking. Если ставки уровней совпадают, показана одна строка с обоими названиями.`,
     `<b>Сумма.</b> Где ставка зависит от суммы, берётся уровень для ${rubM(DATA.refAmount)}. Срок в днях переводится в месяцы: 91 день — 3 мес, 181 — 6 мес, 367 — 12 мес.`,
     `<b>«Новые деньги»</b> — повышенная ставка только на прирост остатка в банке по сравнению с прошлым периодом (у каждого банка своё окно: 30 дней — 3 месяца). На уже лежащие в банке деньги действует ставка без надбавки — она в подсказке ячейки.`,
     `<b>Плавающие вклады</b> пересчитываются от текущей ключевой: ставка = ключевая + спред банка. При снижении ключевой они подешевеют, а фиксированные вклады — нет.`,
     `<b>Фонды денежного рынка</b> — доходность по биржевой цене пая (простое годовое выражение, act/365). Комиссия фонда уже учтена в цене. Доход по фондам облагается НДФЛ при продаже; по вкладам и счетам — процентный доход сверх необлагаемого лимита.`,
-    `<b>Мои позиции.</b> Ставки 13% (Сбер) и 11% (Т-Банк) — по вашим данным; публичные тарифы банков показаны рядом. Суммы позиций на странице не хранятся.`,
     `Данные собираются автоматически с сайтов банков; перед открытием вклада сверьте условия в приложении банка. Не является инвестиционной рекомендацией.`,
   ].concat((DATA.notes || []).map(esc));
   document.getElementById("notes").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
@@ -684,6 +607,11 @@ function bindControls() {
   });
   seg("seg-terms", "terms", () => { if (STATE.terms === "focus" && STATE.sort && !DATA.focusTerms.includes(STATE.sort)) STATE.sort = null; renderDeposits(); });
   seg("seg-view", "view", renderDeposits);
+  document.querySelectorAll(".seg-tier button").forEach(b => b.onclick = () => {
+    STATE.tier = b.dataset.v;
+    document.querySelectorAll(".seg-tier button").forEach(x => x.classList.toggle("on", x.dataset.v === STATE.tier));
+    renderChart(); renderDeposits(); renderSavings();
+  });
   const chk = (id, key, fn) => { const el = document.getElementById(id); el.checked = STATE[key]; el.onchange = () => { STATE[key] = el.checked; fn(); }; };
   chk("t-nonew", "noNew", renderDeposits); chk("t-nofloat", "noFloat", renderDeposits); chk("t-notopup", "noTopup", renderDeposits);
   chk("c-nonew", "chartNoNew", renderChart); chk("c-nofloat", "chartNoFloat", renderChart);
@@ -693,7 +621,7 @@ function bindControls() {
 fetch("data.json", { cache: "no-store" }).then(r => r.json()).then(d => {
   DATA = d;
   DATA.banks.forEach(b => BANK[b.id] = b);
-  renderStamp(); renderTiles(); renderPositions(); renderHighlights();
+  renderStamp(); renderTiles(); renderHighlights();
   renderLegend(); renderChart(); renderDeposits(); renderSavings(); renderFunds(); renderChanges(); renderSources();
   bindControls();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.05 });

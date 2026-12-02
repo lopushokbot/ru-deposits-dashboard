@@ -1,4 +1,4 @@
-// Альфа-Банк (Alfa Only — бывший «Альфа Премиум»; отдельной сетки «Премиум» больше нет).
+// Альфа-Банк (Alfa Only — бывший «Альфа Премиум» — и А-Клуб, private banking Альфы; каждый продукт несёт свой tier в manual/alfa.json).
 // alfabank.ru is behind a ServicePipe anti-bot challenge and robots.txt disallows /api/* — we do NOT work around it.
 // Rates are maintained by hand in manual/alfa.json from the bank's official tariff PDFs (researched 2026-11-26).
 // Floating «Ключевой» is re-priced from the live key rate; the page flags the data once it is older than staleAfterDays.

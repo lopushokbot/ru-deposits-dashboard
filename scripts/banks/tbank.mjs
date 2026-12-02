@@ -41,7 +41,7 @@ export async function fetchTbank() {
     if (s) grids[t] = { nr: pick(expand(s.increasedRateData)), r: pick(expand(s.standardRateData)) };
   }
   const same = JSON.stringify(grids.PREMIUM) === JSON.stringify(grids.PRIVATE);
-  const tierRows = same ? [["premium", "Premium · Private", grids.PREMIUM]] : Object.entries(TIERS).map(([k, n]) => [k.toLowerCase(), n, grids[k]]);
+  const tierRows = same ? [["both", "Premium · Private", grids.PREMIUM]] : Object.entries(TIERS).map(([k, n]) => [k.toLowerCase(), n, grids[k]]);
   const capNote = (nr, term) => {
     const c = caps.find(c => c.appliesTo.isRateIncreased === nr && c.appliesTo.terms.includes(String(term)));
     if (!c) return null;

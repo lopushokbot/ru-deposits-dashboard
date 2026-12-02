@@ -11,7 +11,7 @@
 | LaunchAgent status | `launchctl list \| grep ru-deposits` (2nd column = last exit code) |
 | Install LaunchAgent | `cp com.lopushokbot.ru-deposits.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.lopushokbot.ru-deposits.plist` |
 | Rebuild OCR helper | `swiftc -O scripts/pdf_ocr.swift -o bin/pdf_ocr` |
-| Update Альфа | edit `manual/alfa.json` (rates + `asOf`), run update |
+| Update Альфа | edit `manual/alfa.json` (rates + `asOf`; А-Клуб rows have `tier: private`), run update |
 
 ## When a bank fails
 
@@ -21,5 +21,6 @@ The page keeps the last good data for that bank, greys it out and names it in th
 
 ## Log
 
+- 2026-12-02 — Sema's positions removed (page, Telegram, config). Private Banking tiers added for every bank that publishes them: Сбер (level 6), ВТБ (Прайм +/ВИП), Т-Банк (already), Альфа (А-Клуб, manual), ПСБ (PDF tariffs); ГПБ has no public Private grid (note). Tier filter on chart/tables. Fixed VTB level parsing after the 01.12 tariff rename; savings changes are logged only when the shown rate changes.
 - 2026-11-26 — Weekly schedule (Thu 08:30 Dubai) + Telegram digest to Sema's DM.
 - 2026-11-26 — v1 built. Six banks, 34 products, ~20 s run. Альфа manual (anti-bot). Key rate 14%, RUSFAR 13.95%.

@@ -1,12 +1,16 @@
-// Сбербанк (СберПервый): sberbank.ru HTML pages and the deposit API sit behind an F5/TSPD JavaScript challenge,
+// Сбербанк (СберПервый + Sber Private Banking): sberbank.ru HTML pages and the deposit API sit behind an F5/TSPD JavaScript challenge,
 // but the official premium leaflet PDF on static storage is fetchable. Its text is rasterised, so the numbers are
 // read with Apple Vision OCR (bin/pdf_ocr, compiled from scripts/pdf_ocr.swift). Researched 2026-11-26.
-// The OCR only re-runs when the PDF changes (ETag/sha256 cache in raw/). Two render scales; the second fills gaps.
+// The OCR only re-runs when the PDF changes (ETag/sha256 cache in raw/) or PARSER changes. Two render scales; the second fills gaps.
+// Tiers (2026-12-02): the leaflet prices package «Премиальное обслуживание» by level — 4–5 = СберПервый, 6 = Sber Private Banking.
+// СберВклад Премиум: +1,1 п.п. (4–5, plus +0,5 for ≥100k on savings accounts) vs +1,7 (6); Управляй Премиум: +0,2 vs +0,3.
+// Other products are identical for both levels (one "both" row).
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { ROOT, getBuffer, readJSON, writeJSON, log } from "../lib.mjs";
+import { mergeTiers } from "../tiers.mjs";
 
 const URLS = [
   "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
@@ -16,7 +20,8 @@ const SRC = "https://www.sberbank.ru/ru/person/sberfirst/deposits";
 const RAW = path.join(ROOT, "raw");
 const CACHE = path.join(RAW, "sber-leaflet.json");
 const OCR_BIN = path.join(ROOT, "bin/pdf_ocr");
-const TIER = { tier: "premium", tierName: "СберПервый" };
+const NAMES = { premium: "СберПервый", private: "Sber Private Banking", both: "СберПервый · Private" };
+const PARSER = 2; // bump when parsePage output changes → forces re-OCR of the cached leaflet
 
 const num = s => parseFloat(s.replace(",", "."));
 const NUM_RE = /\b\d{1,2},\d{2}\b/g;
@@ -47,6 +52,12 @@ function parsePage(obs) {
   const page = { page: obs[0].page, product: titleText, effective_from: eff?.[1] ?? null };
   if (promo) page.promo_period = [promo[1], promo[2]];
   if (keyRate) page.key_in_leaflet = num(keyRate[1]);
+  const flat = all.replace(/\s*\|\s*/g, " ").replace(/(\d),\s(\d)/g, "$1,$2").replace(/\s+/g, " ");
+  const pc = v => (v == null ? null : num(v));
+  const lv = flat.match(/4-5 уровень \+\s?(\d+(?:,\d+)?)%;?\s*6\s+уровень\s+\+\s?(\d+(?:,\d+)?)%/) || flat.match(/уровня 4-5 \+\s?(\d+(?:,\d+)?)%;?\s*уровня 6 \+\s?(\d+(?:,\d+)?)%/);
+  if (lv) page.levelBonus = { l45: pc(lv[1]), l6: pc(lv[2]) };
+  const bal = flat.match(/\+\s?(\d+(?:,\d+)?)% за баланс на накопительных сч[её]тах от 100/);
+  if (bal) page.balanceBonus = pc(bal[1]);
   if (/Без пополнения/.test(all)) page.variant = "без пополнения";
   if (/С пополнением/.test(all)) page.variant = "с пополнением";
   const hdr = obs.filter(o => /[мm]\s?[eе]\s?[cс]/i.test(o.text) && o.y > 0.12 && o.y < 0.45 && !/Первые|месяца/.test(o.text));
@@ -108,14 +119,14 @@ async function leaflet() {
   if (!pdf) throw last;
   const sha = crypto.createHash("sha256").update(pdf).digest("hex");
   const cached = fs.existsSync(CACHE) ? readJSON(CACHE) : null;
-  if (cached?.sha256 === sha) return cached;
+  if (cached?.sha256 === sha && cached.parser === PARSER) return cached;
   if (!fs.existsSync(OCR_BIN)) throw new Error("bin/pdf_ocr missing — run: swiftc -O scripts/pdf_ocr.swift -o bin/pdf_ocr");
   fs.mkdirSync(RAW, { recursive: true });
   const pdfPath = path.join(RAW, "sber-leaflet.pdf");
   fs.writeFileSync(pdfPath, pdf);
   log("Sber leaflet changed — running OCR");
   const products = ocr(pdfPath);
-  const res = { sha256: sha, source: src, parsedAt: new Date().toISOString(), products };
+  const res = { sha256: sha, parser: PARSER, source: src, parsedAt: new Date().toISOString(), products };
   writeJSON(CACHE, res);
   return res;
 }
@@ -131,30 +142,45 @@ function check(grid, what) {
 export async function fetchSber({ refAmount = 3e6, keyRate = null, today = new Date().toISOString().slice(0, 10) } = {}) {
   const L = await leaflet();
   const P = re => L.products.filter(p => re.test(p.product));
-  const out = [];
-  const base = { bank: "sber", ...TIER, type: "deposit", source: SRC, leaflet: L.source };
+  const prem = [], priv = [], errors = [];
+  const both = x => { prem.push(x); priv.push(x); };
+  const base = { bank: "sber", type: "deposit", source: SRC, leaflet: L.source };
   const live = p => !p.promo_period || ruDate(p.promo_period[1]) >= today;
+  const add = (grid, d) => Object.fromEntries(Object.entries(grid).map(([m, v]) => [m, v == null ? null : Math.round((v + d) * 100) / 100]));
 
   const best = P(/Лучший % Премиум/).filter(live)[0];
-  if (best) out.push({ ...base, name: "Лучший % Премиум", variant: "Новые деньги", rates: check(upTo12(best.table.end_max), "Лучший %"),
+  if (best) both({ ...base, name: "Лучший % Премиум", variant: "Новые деньги", rates: check(upTo12(best.table.end_max), "Лучший %"),
     baseRates: upTo12(best.table.end_min), monthlyRates: upTo12(best.table.monthly_max), payout: "end", topup: "нет", withdraw: "только проценты", minAmount: 100000,
-    note: "Повышенная ставка — на «новые деньги» (не были в Сбере последние 2 мес.); иначе на 1,5 п.п. ниже. С ежемесячной выплатой чуть ниже",
+    note: "Повышенная ставка — на «новые деньги» (не были в Сбере последние 2 мес.); иначе на 1,5 п.п. ниже. С ежемесячной выплатой чуть ниже. Одинаково для СберПервого и Private",
     effectiveFrom: ruDate(best.effective_from) });
 
   for (const p of P(/СберВклад Премиум/).filter(live)) {
     const topup = p.variant === "с пополнением";
-    out.push({ ...base, name: "СберВклад Премиум", variant: topup ? "С пополнением" : "Без пополнения", rates: check(upTo12(p.table.end_max), "СберВклад"),
-      baseRates: upTo12(p.table.end_min), payout: "end", topup: topup ? "да" : "нет", withdraw: "нет", minAmount: 100000, upTo: true,
-      note: "Ставка «до»: включает надбавку за уровень Премиального обслуживания (до +1,7 п.п.); без надбавок — нижняя строка листовки",
-      effectiveFrom: ruDate(p.effective_from) });
+    const v = { ...base, name: "СберВклад Премиум", variant: topup ? "С пополнением" : "Без пополнения", baseRates: upTo12(p.table.end_min),
+      payout: "end", topup: topup ? "да" : "нет", withdraw: "нет", minAmount: 100000, effectiveFrom: ruDate(p.effective_from) };
+    const lb = p.levelBonus, bb = p.balanceBonus ?? 0;
+    const max = check(upTo12(p.table.end_max), "СберВклад");
+    if (lb?.l45 != null && lb?.l6 != null) {
+      prem.push({ ...v, rates: check(add(v.baseRates, lb.l45 + bb), "СберВклад 4–5"), upTo: bb > 0,
+        note: `Ставка «до»: база + ${String(lb.l45).replace(".", ",")} п.п. за уровень 4–5 «Премиального обслуживания» + ${String(bb).replace(".", ",")} п.п. при остатке от 100 тыс. ₽ на накопительных счетах` });
+      priv.push({ ...v, rates: check(add(v.baseRates, lb.l6), "СберВклад 6"),
+        note: `База + ${String(lb.l6).replace(".", ",")} п.п. за уровень 6 «Премиального обслуживания» (Private Banking). Надбавки за баланс на накопительных счетах на этом уровне нет` });
+    } else {
+      errors.push("СберВклад Премиум: надбавки по уровням не распознаны — показан максимум листовки");
+      prem.push({ ...v, rates: max, upTo: true, note: "Ставка «до»: включает максимальную надбавку за уровень Премиального обслуживания; без надбавок — нижняя строка листовки" });
+    }
   }
 
   const mng = P(/Управляй Премиум/)[0];
   if (mng) {
     const tiers = [["10m", 1e7], ["1m", 1e6], ["500k", 5e5], ["200k", 2e5]];
     const [k] = tiers.find(([, a]) => a <= refAmount) || tiers.at(-1);
-    out.push({ ...base, name: "Управляй Премиум", variant: "Пополнение и снятие", rates: check(upTo12(mng.table[`${k}_max`]), "Управляй"),
-      payout: "end", topup: "да", withdraw: "до неснижаемого остатка", minAmount: 30000, upTo: true, effectiveFrom: ruDate(mng.effective_from) });
+    const v = { ...base, name: "Управляй Премиум", variant: "Пополнение и снятие", payout: "end", topup: "да", withdraw: "до неснижаемого остатка", minAmount: 30000, effectiveFrom: ruDate(mng.effective_from) };
+    const min = upTo12(mng.table[`${k}_min`]), lb = mng.levelBonus;
+    if (lb?.l45 != null && lb?.l6 != null && Object.keys(min).length) {
+      prem.push({ ...v, rates: check(add(min, lb.l45), "Управляй 4–5") });
+      priv.push({ ...v, rates: check(add(min, lb.l6), "Управляй 6") });
+    } else prem.push({ ...v, rates: check(upTo12(mng.table[`${k}_max`]), "Управляй"), upTo: true });
   }
 
   const key = P(/Ключевой Лидер/)[0];
@@ -162,7 +188,7 @@ export async function fetchSber({ refAmount = 3e6, keyRate = null, today = new D
     const g = upTo12(key.table.rate);
     const spread = key.key_in_leaflet ? Object.values(g)[0] - key.key_in_leaflet : -0.5;
     const r = keyRate != null ? Math.round((keyRate + spread) * 100) / 100 : Object.values(g)[0];
-    out.push({ ...base, name: "Ключевой Лидер", variant: "Плавающая ставка", rates: Object.fromEntries(Object.keys(g).map(m => [m, r])),
+    both({ ...base, name: "Ключевой Лидер", variant: "Плавающая ставка", rates: Object.fromEntries(Object.keys(g).map(m => [m, r])),
       payout: "monthly", topup: "нет", withdraw: "нет", minAmount: 100000, floating: true,
       note: `Ставка = ключевая ${spread >= 0 ? "+" : "−"} ${Math.abs(spread).toLocaleString("ru-RU")} п.п., пересматривается при каждом решении ЦБ`, effectiveFrom: ruDate(key.effective_from) });
   }
@@ -174,12 +200,12 @@ export async function fetchSber({ refAmount = 3e6, keyRate = null, today = new D
     if (!(b > 1 && b < 30)) throw new Error("Sber savings: base rate not parsed");
     const guaranteed = Math.round((b + (pkg || 0)) * 100) / 100;
     const max = Math.round((b + (pkg || 0) + (card || 0) + (inv || 0)) * 100) / 100;
-    out.push({ bank: "sber", ...TIER, type: "savings", name: "Накопительный счёт Премиум", rate: Math.max(max, b + (wel || 0)), guaranteed,
+    both({ bank: "sber", type: "savings", name: "Накопительный счёт Премиум", rate: Math.max(max, b + (wel || 0)), guaranteed,
       promoRate: wel ? Math.round((b + wel) * 100) / 100 : null, promoMonths: wel ? 2 : null,
       accrual: "на минимальный ежедневный остаток, выплата ежемесячно", capitalization: "monthly",
-      conditions: `${b}% база + ${pkg}% за СберПервый = ${guaranteed}% без условий. До ${max}%: +${card}% за покупки картами от 100 тыс. ₽/мес и +${inv}% за инвестиции от 5 млн ₽. Первые 2 мес. — ${b + (wel || 0)}% для новых счетов`,
+      conditions: `${b}% база + ${pkg}% за пакет (уровни 4–6: СберПервый и Private) = ${guaranteed}% без условий. До ${max}%: +${card}% за покупки картами от 100 тыс. ₽/мес и +${inv}% за инвестиции от 5 млн ₽. Первые 2 мес. — ${b + (wel || 0)}% для новых счетов. Без лимита суммы`,
       source: SRC, leaflet: L.source, effectiveFrom: ruDate(sa.effective_from) });
   }
-  if (!out.length) throw new Error("Sber leaflet: no products parsed");
-  return { products: out, meta: { leafletSha: L.sha256, parsedAt: L.parsedAt } };
+  if (!prem.length && !priv.length) throw new Error("Sber leaflet: no products parsed");
+  return { products: mergeTiers(prem, priv, NAMES), errors, meta: { leafletSha: L.sha256, parsedAt: L.parsedAt } };
 }

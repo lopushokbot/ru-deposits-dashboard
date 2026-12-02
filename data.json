@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-26T11:34:06.971Z",
- "date": "2026-11-26",
+ "updated": "2026-12-02T13:13:41.871Z",
+ "date": "2026-12-02",
  "refAmount": 3000000,
  "terms": [
   1,
@@ -24,13 +24,13 @@
    "id": "sber",
    "name": "Сбер",
    "full": "Сбербанк",
-   "tiers": "СберПервый"
+   "tiers": "СберПервый · Sber Private Banking"
   },
   {
    "id": "vtb",
    "name": "ВТБ",
    "full": "ВТБ",
-   "tiers": "Привилегия"
+   "tiers": "Привилегия · Private Banking (Прайм +)"
   },
   {
    "id": "tbank",
@@ -42,77 +42,32 @@
    "id": "alfa",
    "name": "Альфа",
    "full": "Альфа-Банк",
-   "tiers": "Премиум · Only"
+   "tiers": "Alfa Only · А-Клуб"
   },
   {
    "id": "gpb",
    "name": "Газпромбанк",
    "full": "Газпромбанк",
-   "tiers": "Премиум"
+   "tiers": "Премиум",
+   "privateNote": "Private Banking: публичной сетки ставок нет — условия индивидуальные (на сайте «до 13,90%» по вкладам с фиксированной ставкой)"
   },
   {
    "id": "psb",
    "name": "ПСБ",
    "full": "ПСБ",
-   "tiers": "Orange Premium Club"
-  }
- ],
- "positions": [
-  {
-   "id": "sber-sa",
-   "label": "СберПервый Накопительный счёт",
-   "bank": "sber",
-   "kind": "savings",
-   "userRate": 13,
-   "match": {
-    "bank": "sber",
-    "type": "savings"
-   }
-  },
-  {
-   "id": "sbmm",
-   "label": "БПИФ денежного рынка Сбера",
-   "bank": "sber",
-   "kind": "fund",
-   "ticker": "SBMM"
-  },
-  {
-   "id": "akmm",
-   "label": "БПИФ денежного рынка Альфы",
-   "bank": "alfa",
-   "kind": "fund",
-   "ticker": "AKMM"
-  },
-  {
-   "id": "tbank-sa",
-   "label": "Т-Банк Накопительный счёт",
-   "bank": "tbank",
-   "kind": "savings",
-   "userRate": 11,
-   "match": {
-    "bank": "tbank",
-    "type": "savings",
-    "tier": "premium"
-   }
-  },
-  {
-   "id": "tmon",
-   "label": "БПИФ денежного рынка Т-Банка",
-   "bank": "tbank",
-   "kind": "fund",
-   "ticker": "TMON"
+   "tiers": "Orange Premium Club · Private Banking"
   }
  ],
  "keyRate": {
   "value": 14,
-  "date": "2026-11-26",
+  "date": "2026-12-02",
   "since": "2026-07-27",
   "prev": 14.25
  },
  "rusfar": {
-  "value": 13.95,
-  "date": "2026-11-25",
-  "avg30": 13.899999999999999
+  "value": 14.13,
+  "date": "2026-12-01",
+  "avg30": 13.89095238095238
  },
  "funds": [
   {
@@ -120,29 +75,13 @@
    "name": "Первая – Сберегательный",
    "manager": "Сбер (УК «Первая»)",
    "bank": "sber",
-   "price": 19.928,
-   "date": "2026-11-25",
-   "y7": 14.036292018128266,
-   "y30": 13.862596323834458,
-   "y90": 14.076891346550472,
-   "turnover": 3934746989,
+   "price": 19.9735,
+   "date": "2026-12-01",
+   "y7": 14.004231210556858,
+   "y30": 12.995449021444786,
+   "y90": 14.098058685547421,
+   "turnover": 4658229140,
    "spark": [
-    [
-     "2026-09-02",
-     19.3025
-    ],
-    [
-     "2026-09-03",
-     19.31
-    ],
-    [
-     "2026-09-04",
-     19.332
-    ],
-    [
-     "2026-09-07",
-     19.339
-    ],
     [
      "2026-09-08",
      19.347
@@ -366,6 +305,22 @@
     [
      "2026-11-25",
      19.928
+    ],
+    [
+     "2026-11-26",
+     19.935
+    ],
+    [
+     "2026-11-27",
+     19.9585
+    ],
+    [
+     "2026-11-30",
+     19.966
+    ],
+    [
+     "2026-12-01",
+     19.9735
     ]
    ]
   },
@@ -374,29 +329,13 @@
    "name": "Альфа-Капитал Денежный рынок",
    "manager": "Альфа-Капитал",
    "bank": "alfa",
-   "price": 182.26,
-   "date": "2026-11-25",
-   "y7": 14.63155826291927,
-   "y30": 13.49901993416928,
-   "y90": 13.733998903322131,
-   "turnover": 5234380889,
+   "price": 182.66,
+   "date": "2026-12-01",
+   "y7": 13.73837491962385,
+   "y30": 12.691150013838955,
+   "y90": 13.631733816206443,
+   "turnover": 5223015275,
    "spark": [
-    [
-     "2026-09-02",
-     176.72
-    ],
-    [
-     "2026-09-03",
-     176.79
-    ],
-    [
-     "2026-09-04",
-     176.95
-    ],
-    [
-     "2026-09-07",
-     177.05
-    ],
     [
      "2026-09-08",
      177.07
@@ -620,6 +559,22 @@
     [
      "2026-11-25",
      182.26
+    ],
+    [
+     "2026-11-26",
+     182.32
+    ],
+    [
+     "2026-11-27",
+     182.52
+    ],
+    [
+     "2026-11-30",
+     182.54
+    ],
+    [
+     "2026-12-01",
+     182.66
     ]
    ]
   },
@@ -628,29 +583,13 @@
    "name": "Т-Капитал Денежный рынок",
    "manager": "Т-Капитал",
    "bank": "tbank",
-   "price": 168.43,
-   "date": "2026-11-25",
-   "y7": 12.412749423997568,
-   "y30": 12.552736288565,
-   "y90": 12.817214838406723,
-   "turnover": 9680031,
+   "price": 168.8,
+   "date": "2026-12-01",
+   "y7": 13.316759857117983,
+   "y30": 11.811104626803303,
+   "y90": 13.018444920004072,
+   "turnover": 9768598,
    "spark": [
-    [
-     "2026-09-02",
-     163.55
-    ],
-    [
-     "2026-09-03",
-     163.64
-    ],
-    [
-     "2026-09-04",
-     163.81
-    ],
-    [
-     "2026-09-07",
-     163.9
-    ],
     [
      "2026-09-08",
      163.97
@@ -874,6 +813,22 @@
     [
      "2026-11-25",
      168.43
+    ],
+    [
+     "2026-11-26",
+     168.52
+    ],
+    [
+     "2026-11-27",
+     168.7
+    ],
+    [
+     "2026-11-30",
+     168.75
+    ],
+    [
+     "2026-12-01",
+     168.8
     ]
    ]
   },
@@ -882,29 +837,13 @@
    "name": "ВТБ Ликвидность",
    "manager": "ВТБ Капитал Управление активами",
    "bank": "vtb",
-   "price": 2.1418,
-   "date": "2026-11-25",
-   "y7": 13.91387508610439,
-   "y30": 13.613615976582686,
-   "y90": 13.864477708031508,
-   "turnover": 4080086979,
+   "price": 2.1467,
+   "date": "2026-12-01",
+   "y7": 13.882031093613998,
+   "y30": 12.841971688336399,
+   "y90": 13.912577959795541,
+   "turnover": 4472203009,
    "spark": [
-    [
-     "2026-09-02",
-     2.0755
-    ],
-    [
-     "2026-09-03",
-     2.0763
-    ],
-    [
-     "2026-09-04",
-     2.0787
-    ],
-    [
-     "2026-09-07",
-     2.0795
-    ],
     [
      "2026-09-08",
      2.0803
@@ -1128,6 +1067,22 @@
     [
      "2026-11-25",
      2.1418
+    ],
+    [
+     "2026-11-26",
+     2.1427
+    ],
+    [
+     "2026-11-27",
+     2.1451
+    ],
+    [
+     "2026-11-30",
+     2.1458
+    ],
+    [
+     "2026-12-01",
+     2.1467
     ]
    ]
   }
@@ -1135,36 +1090,16 @@
  "products": [
   {
    "bank": "sber",
-   "tier": "premium",
-   "tierName": "СберПервый",
-   "type": "deposit",
-   "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
-   "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
-   "name": "Ключевой Лидер",
-   "variant": "Плавающая ставка",
-   "rates": {
-    "6": 13.5,
-    "9": 13.5,
-    "12": 13.5
-   },
-   "payout": "monthly",
-   "topup": "нет",
-   "withdraw": "нет",
-   "minAmount": 100000,
-   "floating": true,
-   "note": "Ставка = ключевая − 0,5 п.п., пересматривается при каждом решении ЦБ",
-   "effectiveFrom": "2026-07-29",
-   "id": "sber|deposit|ключевой-лидер|плавающая-ставка|premium"
-  },
-  {
-   "bank": "sber",
-   "tier": "premium",
-   "tierName": "СберПервый",
    "type": "deposit",
    "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
    "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
    "name": "Управляй Премиум",
    "variant": "Пополнение и снятие",
+   "payout": "end",
+   "topup": "да",
+   "withdraw": "до неснижаемого остатка",
+   "minAmount": 30000,
+   "effectiveFrom": "2026-05-15",
    "rates": {
     "1": 9.3,
     "2": 9.3,
@@ -1179,37 +1114,17 @@
     "11": 5,
     "12": 4.8
    },
-   "payout": "end",
-   "topup": "да",
-   "withdraw": "до неснижаемого остатка",
-   "minAmount": 30000,
-   "upTo": true,
-   "effectiveFrom": "2026-05-15",
-   "id": "sber|deposit|управляй-премиум|пополнение-и-снятие|premium"
+   "tier": "private",
+   "tierName": "Sber Private Banking",
+   "id": "sber|deposit|управляй-премиум|пополнение-и-снятие|private"
   },
   {
    "bank": "sber",
-   "tier": "premium",
-   "tierName": "СберПервый",
    "type": "deposit",
    "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
    "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
    "name": "СберВклад Премиум",
    "variant": "С пополнением",
-   "rates": {
-    "1": 12.2,
-    "2": 12.2,
-    "3": 13.2,
-    "4": 13.2,
-    "5": 13.2,
-    "6": 13.2,
-    "7": 13.2,
-    "8": 11.45,
-    "9": 11.45,
-    "10": 10.2,
-    "11": 10.2,
-    "12": 9.2
-   },
    "baseRates": {
     "1": 10.5,
     "2": 10.5,
@@ -1228,34 +1143,33 @@
    "topup": "да",
    "withdraw": "нет",
    "minAmount": 100000,
-   "upTo": true,
-   "note": "Ставка «до»: включает надбавку за уровень Премиального обслуживания (до +1,7 п.п.); без надбавок — нижняя строка листовки",
    "effectiveFrom": "2026-09-30",
-   "id": "sber|deposit|сбервклад-премиум|с-пополнением|premium"
+   "rates": {
+    "1": 12.2,
+    "2": 12.2,
+    "3": 13.2,
+    "4": 13.2,
+    "5": 13.2,
+    "6": 13.2,
+    "7": 13.2,
+    "8": 11.45,
+    "9": 11.45,
+    "10": 10.2,
+    "11": 10.2,
+    "12": 9.2
+   },
+   "note": "База + 1,7 п.п. за уровень 6 «Премиального обслуживания» (Private Banking). Надбавки за баланс на накопительных счетах на этом уровне нет",
+   "tier": "private",
+   "tierName": "Sber Private Banking",
+   "id": "sber|deposit|сбервклад-премиум|с-пополнением|private"
   },
   {
    "bank": "sber",
-   "tier": "premium",
-   "tierName": "СберПервый",
    "type": "deposit",
    "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
    "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
    "name": "СберВклад Премиум",
    "variant": "Без пополнения",
-   "rates": {
-    "1": 12.7,
-    "2": 12.7,
-    "3": 13.7,
-    "4": 13.7,
-    "5": 13.7,
-    "6": 13.7,
-    "7": 13.7,
-    "8": 12.2,
-    "9": 12.2,
-    "10": 11.2,
-    "11": 11.2,
-    "12": 10.2
-   },
    "baseRates": {
     "1": 11,
     "2": 11,
@@ -1274,15 +1188,173 @@
    "topup": "нет",
    "withdraw": "нет",
    "minAmount": 100000,
-   "upTo": true,
-   "note": "Ставка «до»: включает надбавку за уровень Премиального обслуживания (до +1,7 п.п.); без надбавок — нижняя строка листовки",
    "effectiveFrom": "2026-09-30",
+   "rates": {
+    "1": 12.7,
+    "2": 12.7,
+    "3": 13.7,
+    "4": 13.7,
+    "5": 13.7,
+    "6": 13.7,
+    "7": 13.7,
+    "8": 12.2,
+    "9": 12.2,
+    "10": 11.2,
+    "11": 11.2,
+    "12": 10.2
+   },
+   "note": "База + 1,7 п.п. за уровень 6 «Премиального обслуживания» (Private Banking). Надбавки за баланс на накопительных счетах на этом уровне нет",
+   "tier": "private",
+   "tierName": "Sber Private Banking",
+   "id": "sber|deposit|сбервклад-премиум|без-пополнения|private"
+  },
+  {
+   "bank": "sber",
+   "type": "deposit",
+   "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
+   "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
+   "name": "Ключевой Лидер",
+   "variant": "Плавающая ставка",
+   "rates": {
+    "6": 13.5,
+    "9": 13.5,
+    "12": 13.5
+   },
+   "payout": "monthly",
+   "topup": "нет",
+   "withdraw": "нет",
+   "minAmount": 100000,
+   "floating": true,
+   "note": "Ставка = ключевая − 0,5 п.п., пересматривается при каждом решении ЦБ",
+   "effectiveFrom": "2026-07-29",
+   "tier": "both",
+   "tierName": "СберПервый · Private",
+   "id": "sber|deposit|ключевой-лидер|плавающая-ставка|both"
+  },
+  {
+   "bank": "sber",
+   "type": "deposit",
+   "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
+   "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
+   "name": "Управляй Премиум",
+   "variant": "Пополнение и снятие",
+   "payout": "end",
+   "topup": "да",
+   "withdraw": "до неснижаемого остатка",
+   "minAmount": 30000,
+   "effectiveFrom": "2026-05-15",
+   "rates": {
+    "1": 9.2,
+    "2": 9.2,
+    "3": 10.2,
+    "4": 9.8,
+    "5": 9.2,
+    "6": 6.45,
+    "7": 6.25,
+    "8": 5.95,
+    "9": 5.65,
+    "10": 5.25,
+    "11": 4.9,
+    "12": 4.7
+   },
+   "tier": "premium",
+   "tierName": "СберПервый",
+   "id": "sber|deposit|управляй-премиум|пополнение-и-снятие|premium"
+  },
+  {
+   "bank": "sber",
+   "type": "deposit",
+   "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
+   "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
+   "name": "СберВклад Премиум",
+   "variant": "С пополнением",
+   "baseRates": {
+    "1": 10.5,
+    "2": 10.5,
+    "3": 11.5,
+    "4": 11.5,
+    "5": 11.5,
+    "6": 11.5,
+    "7": 11.5,
+    "8": 9.75,
+    "9": 9.75,
+    "10": 8.5,
+    "11": 8.5,
+    "12": 7.5
+   },
+   "payout": "end",
+   "topup": "да",
+   "withdraw": "нет",
+   "minAmount": 100000,
+   "effectiveFrom": "2026-09-30",
+   "rates": {
+    "1": 12.1,
+    "2": 12.1,
+    "3": 13.1,
+    "4": 13.1,
+    "5": 13.1,
+    "6": 13.1,
+    "7": 13.1,
+    "8": 11.35,
+    "9": 11.35,
+    "10": 10.1,
+    "11": 10.1,
+    "12": 9.1
+   },
+   "upTo": true,
+   "note": "Ставка «до»: база + 1,1 п.п. за уровень 4–5 «Премиального обслуживания» + 0,5 п.п. при остатке от 100 тыс. ₽ на накопительных счетах",
+   "tier": "premium",
+   "tierName": "СберПервый",
+   "id": "sber|deposit|сбервклад-премиум|с-пополнением|premium"
+  },
+  {
+   "bank": "sber",
+   "type": "deposit",
+   "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
+   "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
+   "name": "СберВклад Премиум",
+   "variant": "Без пополнения",
+   "baseRates": {
+    "1": 11,
+    "2": 11,
+    "3": 12,
+    "4": 12,
+    "5": 12,
+    "6": 12,
+    "7": 12,
+    "8": 10.5,
+    "9": 10.5,
+    "10": 9.5,
+    "11": 9.5,
+    "12": 8.5
+   },
+   "payout": "end",
+   "topup": "нет",
+   "withdraw": "нет",
+   "minAmount": 100000,
+   "effectiveFrom": "2026-09-30",
+   "rates": {
+    "1": 12.6,
+    "2": 12.6,
+    "3": 13.6,
+    "4": 13.6,
+    "5": 13.6,
+    "6": 13.6,
+    "7": 13.6,
+    "8": 12.1,
+    "9": 12.1,
+    "10": 11.1,
+    "11": 11.1,
+    "12": 10.1
+   },
+   "upTo": true,
+   "note": "Ставка «до»: база + 1,1 п.п. за уровень 4–5 «Премиального обслуживания» + 0,5 п.п. при остатке от 100 тыс. ₽ на накопительных счетах",
+   "tier": "premium",
+   "tierName": "СберПервый",
    "id": "sber|deposit|сбервклад-премиум|без-пополнения|premium"
   },
   {
    "bank": "sber",
-   "tier": "premium",
-   "tierName": "СберПервый",
    "type": "deposit",
    "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
    "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
@@ -1334,14 +1406,14 @@
    "topup": "нет",
    "withdraw": "только проценты",
    "minAmount": 100000,
-   "note": "Повышенная ставка — на «новые деньги» (не были в Сбере последние 2 мес.); иначе на 1,5 п.п. ниже. С ежемесячной выплатой чуть ниже",
+   "note": "Повышенная ставка — на «новые деньги» (не были в Сбере последние 2 мес.); иначе на 1,5 п.п. ниже. С ежемесячной выплатой чуть ниже. Одинаково для СберПервого и Private",
    "effectiveFrom": "2026-10-13",
-   "id": "sber|deposit|лучший-премиум|новые-деньги|premium"
+   "tier": "both",
+   "tierName": "СберПервый · Private",
+   "id": "sber|deposit|лучший-премиум|новые-деньги|both"
   },
   {
    "bank": "sber",
-   "tier": "premium",
-   "tierName": "СберПервый",
    "type": "savings",
    "name": "Накопительный счёт Премиум",
    "rate": 13,
@@ -1350,16 +1422,46 @@
    "promoMonths": 2,
    "accrual": "на минимальный ежедневный остаток, выплата ежемесячно",
    "capitalization": "monthly",
-   "conditions": "6,5% база + 1,9% за СберПервый = 8,4% без условий. До 13%: +2,85% за покупки картами от 100 тыс. ₽/мес и +1,75% за инвестиции от 5 млн ₽. Первые 2 мес. — 13% для новых счетов",
+   "conditions": "6,5% база + 1,9% за пакет (уровни 4–6: СберПервый и Private) = 8,4% без условий. До 13%: +2,85% за покупки картами от 100 тыс. ₽/мес и +1,75% за инвестиции от 5 млн ₽. Первые 2 мес. — 13% для новых счетов. Без лимита суммы",
    "source": "https://www.sberbank.ru/ru/person/sberfirst/deposits",
    "leaflet": "https://www.sberbank.ru/common/img/uploaded/sberbank1/public/SB_VIP_Leaflet_vkladi.pdf",
    "effectiveFrom": "2026-08-18",
-   "id": "sber|savings|накопительный-счёт-премиум|premium"
+   "tier": "both",
+   "tierName": "СберПервый · Private",
+   "id": "sber|savings|накопительный-счёт-премиум|both"
   },
   {
    "bank": "vtb",
-   "tier": "premium",
-   "tierName": "Привилегия",
+   "type": "deposit",
+   "name": "ВТБ-Вклад",
+   "payout": "end",
+   "withdraw": "нет",
+   "minAmount": 10000,
+   "source": "https://www.vtb.ru/personal/vklady-i-scheta/",
+   "effectiveFrom": "2026-12-01",
+   "variant": "Новые деньги",
+   "rates": {
+    "2": 13.2,
+    "3": 13.6,
+    "4": 14,
+    "6": 13.6,
+    "12": 13.7
+   },
+   "baseRates": {
+    "2": 11.6,
+    "3": 12.6,
+    "4": 12.6,
+    "6": 12.6,
+    "12": 12.6
+   },
+   "topup": "нет",
+   "note": "Надбавка «Новые деньги» — на прирост средств в ВТБ за 90 дней",
+   "tier": "private",
+   "tierName": "Private Banking (Прайм +)",
+   "id": "vtb|deposit|втб-вклад|новые-деньги|private"
+  },
+  {
+   "bank": "vtb",
    "type": "deposit",
    "name": "ВТБ-Вклад Ключевой",
    "payout": "end",
@@ -1381,20 +1483,20 @@
     "24": -0.7,
     "36": 0.3
    },
-   "note": "Ставка = ключевая ставка ЦБ + фиксированный спред, пересчитывается при изменении ключевой",
+   "note": "Ставка = ключевая ставка ЦБ + фиксированный спред, пересчитывается при изменении ключевой. Только для пакетов «Привилегия» и «Мультикарта»",
+   "tier": "premium",
+   "tierName": "Привилегия",
    "id": "vtb|deposit|втб-вклад-ключевой|плавающая-ставка|premium"
   },
   {
    "bank": "vtb",
-   "tier": "premium",
-   "tierName": "Привилегия",
    "type": "deposit",
    "name": "ВТБ-Вклад",
    "payout": "end",
    "withdraw": "нет",
    "minAmount": 10000,
    "source": "https://www.vtb.ru/personal/vklady-i-scheta/",
-   "effectiveFrom": "2026-11-13",
+   "effectiveFrom": "2026-12-01",
    "variant": "С пополнением",
    "rates": {
     "2": 9.4,
@@ -1404,19 +1506,19 @@
     "12": 4.1
    },
    "topup": "да",
-   "id": "vtb|deposit|втб-вклад|с-пополнением|premium"
+   "tier": "both",
+   "tierName": "Привилегия · Private",
+   "id": "vtb|deposit|втб-вклад|с-пополнением|both"
   },
   {
    "bank": "vtb",
-   "tier": "premium",
-   "tierName": "Привилегия",
    "type": "deposit",
    "name": "ВТБ-Вклад",
    "payout": "end",
    "withdraw": "нет",
    "minAmount": 10000,
    "source": "https://www.vtb.ru/personal/vklady-i-scheta/",
-   "effectiveFrom": "2026-11-13",
+   "effectiveFrom": "2026-12-01",
    "variant": "Новые деньги",
    "rates": {
     "2": 13.1,
@@ -1433,20 +1535,20 @@
     "12": 12.6
    },
    "topup": "нет",
-   "note": "Надбавка «Новые деньги» — на прирост средств в ВТБ",
+   "note": "Надбавка «Новые деньги» — на прирост средств в ВТБ за 90 дней",
+   "tier": "premium",
+   "tierName": "Привилегия",
    "id": "vtb|deposit|втб-вклад|новые-деньги|premium"
   },
   {
    "bank": "vtb",
-   "tier": "premium",
-   "tierName": "Привилегия",
    "type": "deposit",
    "name": "ВТБ-Вклад",
    "payout": "end",
    "withdraw": "нет",
    "minAmount": 10000,
    "source": "https://www.vtb.ru/personal/vklady-i-scheta/",
-   "effectiveFrom": "2026-11-13",
+   "effectiveFrom": "2026-12-01",
    "variant": "Без условий",
    "rates": {
     "2": 11.6,
@@ -1456,29 +1558,48 @@
     "12": 12.6
    },
    "topup": "нет",
-   "note": "С зарплатой/пенсией в ВТБ: 2 мес 12,6%, 3 мес 13,1%, 4 мес 13,1%, 6 мес 13,2%. Новый вкладчик (нет вкладов 180 дней): до 13,6%",
-   "id": "vtb|deposit|втб-вклад|без-условий|premium"
+   "note": "С зарплатой/пенсией в ВТБ: 2 мес 12,6%, 3 мес 13,1%, 4 мес 13,1%, 6 мес 13,2%. Новый вкладчик (нет вкладов 180 дней): до 13,6%. На уровне «Бриллиант» «Расти с ВТБ» — ещё +0,6 п.п.",
+   "tier": "both",
+   "tierName": "Привилегия · Private",
+   "id": "vtb|deposit|втб-вклад|без-условий|both"
   },
   {
    "bank": "vtb",
-   "tier": "premium",
-   "tierName": "Привилегия",
    "type": "savings",
    "name": "Накопительный ВТБ-Счёт",
-   "rate": 14.7,
+   "rate": 15,
    "guaranteed": 6,
-   "promoRate": 14.7,
+   "promoRate": 15,
    "promoMonths": 2,
    "accrual": "на минимальный остаток за месяц",
    "capitalization": "monthly",
-   "conditions": "14,7% первые 2 мес. — если 180 дней в ВТБ было < 1 000 ₽ на вкладах и счетах. Далее 6% база; до 13,75%: +2% зарплата/пенсия, +4,25% покупки от 100 тыс. ₽/мес, +1,5% за уровень. Надбавки на сумму до 10 млн ₽",
+   "conditions": "15% первые 2 мес. — если 180 дней в ВТБ было < 1 000 ₽ на вкладах и счетах. Далее 6% база; до 14%: +2% зарплата/пенсия, +4,5% покупки от 200 тыс. ₽/мес, +1,5% за уровень «Private Banking». Надбавки на сумму до 30 млн ₽",
    "source": "https://www.vtb.ru/personal/vklady-i-scheta/",
-   "effectiveFrom": "2026-11-01",
+   "effectiveFrom": "2026-12-01",
+   "tier": "private",
+   "tierName": "Private Banking (Прайм +)",
+   "id": "vtb|savings|накопительный-втб-счёт|private"
+  },
+  {
+   "bank": "vtb",
+   "type": "savings",
+   "name": "Накопительный ВТБ-Счёт",
+   "rate": 15,
+   "guaranteed": 6,
+   "promoRate": 15,
+   "promoMonths": 2,
+   "accrual": "на минимальный остаток за месяц",
+   "capitalization": "monthly",
+   "conditions": "15% первые 2 мес. — если 180 дней в ВТБ было < 1 000 ₽ на вкладах и счетах. Далее 6% база; до 13,75%: +2% зарплата/пенсия, +4,25% покупки от 100 тыс. ₽/мес, +1,5% за уровень «Изумруд». Надбавки на сумму до 10 млн ₽",
+   "source": "https://www.vtb.ru/personal/vklady-i-scheta/",
+   "effectiveFrom": "2026-12-01",
+   "tier": "premium",
+   "tierName": "Привилегия",
    "id": "vtb|savings|накопительный-втб-счёт|premium"
   },
   {
    "bank": "tbank",
-   "tier": "premium",
+   "tier": "both",
    "tierName": "Premium · Private",
    "type": "deposit",
    "name": "СмартВклад",
@@ -1504,11 +1625,11 @@
    "withdraw": "с 61-го дня, ≥15 тыс. ₽",
    "minAmount": 50000,
    "source": "https://www.tbank.ru/savings/deposit/",
-   "id": "tbank|deposit|смартвклад|пополнение-в-любое-время|premium"
+   "id": "tbank|deposit|смартвклад|пополнение-в-любое-время|both"
   },
   {
    "bank": "tbank",
-   "tier": "premium",
+   "tier": "both",
    "tierName": "Premium · Private",
    "type": "deposit",
    "name": "СмартВклад",
@@ -1537,7 +1658,7 @@
    "minAmount": 50000,
    "source": "https://www.tbank.ru/savings/deposit/",
    "note": "Надбавки за Premium/Private на вклады сейчас нет — ставки одинаковы для всех уровней",
-   "id": "tbank|deposit|смартвклад|пополнение-30-дней|premium"
+   "id": "tbank|deposit|смартвклад|пополнение-30-дней|both"
   },
   {
    "bank": "tbank",
@@ -1573,10 +1694,37 @@
   },
   {
    "bank": "alfa",
-   "tier": "only",
+   "tier": "private",
+   "tierName": "А-Клуб",
+   "manual": true,
+   "asOf": "2026-12-02",
+   "type": "deposit",
+   "name": "Альфа-Вклад Ключевой",
+   "variant": "Плавающая ставка",
+   "amount": "от 1 млн ₽",
+   "floating": true,
+   "rates": {
+    "3": 13.14,
+    "4": 13.73,
+    "6": 13.89,
+    "9": 14.12,
+    "12": 14.37
+   },
+   "payout": "monthly",
+   "capitalization": "optional",
+   "topup": "нет",
+   "withdraw": "нет",
+   "minAmount": 10000,
+   "note": "Ключевая ставка ЦБ − 1 п.п. (3 мес) / − 0,5 п.п. (4–12 мес) для А-Клуба при сумме от 1 млн ₽; при капитализации эффективно выше. Пересчитывается при изменении ключевой",
+   "source": "https://alfabank.ru/make-money/deposits/alfa-key-deposit/",
+   "id": "alfa|deposit|альфа-вклад-ключевой|плавающая-ставка|private"
+  },
+  {
+   "bank": "alfa",
+   "tier": "premium",
    "tierName": "Alfa Only",
    "manual": true,
-   "asOf": "2026-11-26",
+   "asOf": "2026-12-02",
    "type": "deposit",
    "name": "Альфа-Вклад Ключевой",
    "variant": "Плавающая ставка",
@@ -1596,14 +1744,14 @@
    "minAmount": 10000,
    "note": "Ключевая ставка ЦБ − 1,25 п.п. (3–4 мес) / − 0,75 п.п. (6–12 мес) для Alfa Only; при капитализации эффективно выше. Пересчитывается при изменении ключевой",
    "source": "https://alfabank.ru/make-money/deposits/alfa-key-deposit/",
-   "id": "alfa|deposit|альфа-вклад-ключевой|плавающая-ставка|only"
+   "id": "alfa|deposit|альфа-вклад-ключевой|плавающая-ставка|premium"
   },
   {
    "bank": "alfa",
-   "tier": "only",
-   "tierName": "Alfa Only",
+   "tier": "both",
+   "tierName": "Alfa Only · А-Клуб",
    "manual": true,
-   "asOf": "2026-11-26",
+   "asOf": "2026-12-02",
    "type": "deposit",
    "name": "Альфа-Вклад",
    "variant": "Без пополнения и снятия",
@@ -1625,14 +1773,14 @@
    "minAmount": 10000,
    "note": "Базовый вклад без условий. Ставки при капитализации",
    "source": "https://alfabank.ru/make-money/deposits/alfa-deposit/",
-   "id": "alfa|deposit|альфа-вклад|без-пополнения-и-снятия|only"
+   "id": "alfa|deposit|альфа-вклад|без-пополнения-и-снятия|both"
   },
   {
    "bank": "alfa",
-   "tier": "only",
-   "tierName": "Alfa Only",
+   "tier": "both",
+   "tierName": "Alfa Only · А-Клуб",
    "manual": true,
-   "asOf": "2026-11-26",
+   "asOf": "2026-12-02",
    "type": "deposit",
    "name": "Альфа-Вклад Максимальный",
    "variant": "Без пополнения",
@@ -1658,14 +1806,92 @@
    "minAmount": 50000,
    "note": "Условие новых денег банк не публикует. Ставки при капитализации. Пролонгация — в базовый Альфа-Вклад",
    "source": "https://alfabank.ru/make-money/deposits/alfa/",
-   "id": "alfa|deposit|альфа-вклад-максимальный|без-пополнения|only"
+   "id": "alfa|deposit|альфа-вклад-максимальный|без-пополнения|both"
   },
   {
    "bank": "alfa",
-   "tier": "only",
+   "tier": "private",
+   "tierName": "А-Клуб",
+   "manual": true,
+   "asOf": "2026-12-02",
+   "type": "deposit",
+   "name": "Альфа-Вклад без пролонгации",
+   "variant": "Только А-Клуб, от 5 млн ₽",
+   "amount": "от 5 млн ₽",
+   "rates": {
+    "1": 13,
+    "2": 13,
+    "3": 14,
+    "4": 13.8,
+    "5": 13.8,
+    "6": 13.8,
+    "7": 13.8,
+    "8": 13.2,
+    "9": 13.2,
+    "10": 13.2,
+    "11": 13.21,
+    "12": 13.2
+   },
+   "payout": "monthly",
+   "capitalization": "optional",
+   "topup": "нет",
+   "withdraw": "нет",
+   "minAmount": 5000000,
+   "note": "Только для клиентов А-Клуба: открытие в отделении А-Клуба или через Телефонный центр. Без пополнения, снятия и пролонгации. Ставки при капитализации; условие «новых денег» в тарифе не указано",
+   "source": "https://alfabank.servicecdn.ru/site-upload/f2/57/2363/deposits_alfa_24112026.pdf",
+   "id": "alfa|deposit|альфа-вклад-без-пролонгации|только-а-клуб-от-5-млн|private"
+  },
+  {
+   "bank": "alfa",
+   "tier": "private",
+   "tierName": "А-Клуб",
+   "manual": true,
+   "asOf": "2026-12-02",
+   "type": "deposit",
+   "name": "Альфа-Вклад Новые деньги",
+   "variant": "Новые деньги",
+   "amount": "от 1 млн ₽",
+   "rates": {
+    "2": 13.1,
+    "3": 14,
+    "4": 13.8,
+    "5": 13.8,
+    "6": 13.8,
+    "7": 13.8,
+    "8": 13.2,
+    "9": 13.2,
+    "10": 13.2,
+    "11": 13.21,
+    "12": 13.2
+   },
+   "baseRates": {
+    "2": 11.3,
+    "3": 12.51,
+    "4": 12.6,
+    "5": 12.61,
+    "6": 12.6,
+    "7": 12,
+    "8": 12,
+    "9": 12,
+    "10": 12,
+    "11": 12,
+    "12": 12
+   },
+   "payout": "monthly",
+   "capitalization": "optional",
+   "topup": "нет",
+   "withdraw": "нет",
+   "minAmount": 10000,
+   "note": "Ставки для клиентов А-Клуба (от 1 млн ₽): на «новые деньги» — не было на вкладах и счетах Альфы последние 60 дней; на остальное — базовая ставка. Ставки при капитализации",
+   "source": "https://alfabank.ru/make-money/deposits/new-money/",
+   "id": "alfa|deposit|альфа-вклад-новые-деньги|новые-деньги|private"
+  },
+  {
+   "bank": "alfa",
+   "tier": "premium",
    "tierName": "Alfa Only",
    "manual": true,
-   "asOf": "2026-11-26",
+   "asOf": "2026-12-02",
    "type": "deposit",
    "name": "Альфа-Вклад Новые деньги",
    "variant": "Новые деньги",
@@ -1703,14 +1929,14 @@
    "minAmount": 10000,
    "note": "Новые деньги — не было на вкладах и счетах Альфы последние 60 дней; ставка = база + надбавка × доля новых денег. Ставки при капитализации, с выплатой на счёт немного ниже. Без пролонгации",
    "source": "https://alfabank.ru/make-money/deposits/new-money/",
-   "id": "alfa|deposit|альфа-вклад-новые-деньги|новые-деньги|only"
+   "id": "alfa|deposit|альфа-вклад-новые-деньги|новые-деньги|premium"
   },
   {
    "bank": "alfa",
-   "tier": "only",
-   "tierName": "Alfa Only",
+   "tier": "both",
+   "tierName": "Alfa Only · А-Клуб",
    "manual": true,
-   "asOf": "2026-11-26",
+   "asOf": "2026-12-02",
    "type": "savings",
    "name": "Альфа-Счёт",
    "rate": 15,
@@ -1719,9 +1945,9 @@
    "promoMonths": 2,
    "accrual": "на минимальный остаток за месяц, выплата ежемесячно",
    "capitalization": "monthly",
-   "conditions": "15% первые 2 мес. (для открытых и пополненных 23.11–30.12.2026 — до 31.01.2027), если 90 дней не было Альфа-Счёта с остатком; надбавки на сумму до 10 млн ₽. Далее 9% база Alfa Only; 12% при покупках от 20 тыс. ₽/мес, 12,5% — от 100 тыс. ₽",
+   "conditions": "15% первые 2 мес. (для открытых и пополненных 23.11–30.12.2026 — до 31.01.2027), если 90 дней не было Альфа-Счёта с остатком. Далее 9% база Alfa Only и А-Клуб; 12% при покупках от 20 тыс. ₽/мес (Alfa Only), 12,5% — от 100 тыс. ₽. Надбавки на сумму до 10 млн ₽ (Alfa Only) / 30 млн ₽ (А-Клуб)",
    "source": "https://alfabank.ru/make-money/savings-account/alfa/",
-   "id": "alfa|savings|альфа-счёт|only"
+   "id": "alfa|savings|альфа-счёт|both"
   },
   {
    "bank": "gpb",
@@ -1847,22 +2073,110 @@
    "tierName": "Премиум",
    "type": "savings",
    "name": "ГПБ-счёт",
-   "rate": 14.5,
+   "rate": 15,
    "guaranteed": 12.5,
-   "promoRate": 14.5,
+   "promoRate": 15,
    "promoMonths": 2,
-   "altRate": 11.75,
+   "altRate": 11.25,
    "accrual": "на минимальный остаток (на ежедневный — ниже)",
    "capitalization": "monthly",
-   "conditions": "14,5% первые 2 мес. на сумму до 10 млн ₽, если 90 дней не было вкладов/счетов в ГПБ; далее 12,5%. На ежедневный остаток: 13,75% → 11,75%",
+   "conditions": "15% первые 2 мес. на сумму до 10 млн ₽, если 90 дней не было вкладов/счетов в ГПБ; далее 12,5%. На ежедневный остаток: 13,75% → 11,25%",
    "upcoming": null,
    "source": "https://www.gazprombank.ru/accounts/nakopitelnyj-schet/",
    "id": "gpb|savings|гпб-счёт|premium"
   },
   {
    "bank": "psb",
-   "tier": "premium",
-   "tierName": "Orange Premium Club",
+   "tier": "private",
+   "tierName": "Private Banking",
+   "type": "deposit",
+   "name": "ПСБ Опциональный",
+   "variant": "Пополнение и снятие",
+   "rates": {
+    "3": 12.4,
+    "6": 11.5,
+    "9": 11,
+    "12": 10
+   },
+   "payout": "monthly",
+   "topup": "да (до 30 дней до конца)",
+   "withdraw": "до неснижаемого остатка",
+   "minAmount": 5000000,
+   "note": "Только для клиентов Private Banking. Неснижаемый остаток = сумма открытия; на сумму выше 1,5 млрд ₽ — 0,65 ставки",
+   "source": "https://www.psbank.ru/qpstorage/psb/images/private/banking-products/privatebank_savings_terms.pdf",
+   "effectiveFrom": "2026-11-10",
+   "id": "psb|deposit|псб-опциональный|пополнение-и-снятие|private"
+  },
+  {
+   "bank": "psb",
+   "tier": "private",
+   "tierName": "Private Banking",
+   "type": "deposit",
+   "name": "ПСБ Проценты вперёд",
+   "variant": "Проценты сразу",
+   "rates": {
+    "3": 14.1,
+    "6": 13.7,
+    "9": 13.3,
+    "12": 13
+   },
+   "payout": "upfront",
+   "topup": "нет",
+   "withdraw": "нет",
+   "minAmount": 5000000,
+   "note": "Только для клиентов Private Banking. Все проценты выплачиваются в день открытия — эффективная доходность выше номинальной. При досрочном закрытии выплаченные проценты удерживаются",
+   "source": "https://www.psbank.ru/qpstorage/psb/images/private/banking-products/privatebank_savings_terms.pdf",
+   "effectiveFrom": "2026-11-10",
+   "id": "psb|deposit|псб-проценты-вперёд|проценты-сразу|private"
+  },
+  {
+   "bank": "psb",
+   "tier": "private",
+   "tierName": "Private Banking",
+   "type": "deposit",
+   "name": "ПСБ Ежемесячный доход",
+   "variant": "Выплата ежемесячно",
+   "rates": {
+    "3": 14.3,
+    "6": 13.8,
+    "9": 13.4,
+    "12": 13.1
+   },
+   "payout": "monthly",
+   "topup": "первые 30 дней",
+   "withdraw": "нет",
+   "minAmount": 5000000,
+   "note": "Только для клиентов Private Banking. Проценты ежемесячно — на вклад (капитализация) или на счёт. Без пролонгации",
+   "source": "https://www.psbank.ru/qpstorage/psb/images/private/banking-products/privatebank_savings_terms.pdf",
+   "effectiveFrom": "2026-11-10",
+   "id": "psb|deposit|псб-ежемесячный-доход|выплата-ежемесячно|private"
+  },
+  {
+   "bank": "psb",
+   "tier": "private",
+   "tierName": "Private Banking",
+   "type": "deposit",
+   "name": "ПСБ Классический",
+   "variant": "Пополнение 30 дней",
+   "rates": {
+    "3": 14.5,
+    "6": 14.5,
+    "9": 14.1,
+    "12": 14
+   },
+   "payout": "end",
+   "topup": "первые 30 дней",
+   "withdraw": "нет",
+   "minAmount": 5000000,
+   "note": "Только для клиентов Private Banking (обслуживание бесплатно от 50 млн ₽ на счетах в Москве / 25 млн ₽ в регионах). Без пролонгации. Досрочно: до 183 дней — «до востребования», дальше 0,65 ставки",
+   "source": "https://www.psbank.ru/qpstorage/psb/images/private/banking-products/privatebank_savings_terms.pdf",
+   "effectiveFrom": "2026-11-10",
+   "id": "psb|deposit|псб-классический|пополнение-30-дней|private"
+  },
+  {
+   "bank": "psb",
+   "tier": "both",
+   "tierName": "Публичные ставки · OPC и Private",
    "type": "deposit",
    "name": "Мои возможности",
    "variant": "Пополнение и снятие",
@@ -1880,12 +2194,12 @@
    "promo": false,
    "note": null,
    "source": "https://www.psbank.ru/personal/saving/mypossiblities",
-   "id": "psb|deposit|мои-возможности|пополнение-и-снятие|premium"
+   "id": "psb|deposit|мои-возможности|пополнение-и-снятие|both"
   },
   {
    "bank": "psb",
-   "tier": "premium",
-   "tierName": "Orange Premium Club",
+   "tier": "both",
+   "tierName": "Публичные ставки · OPC и Private",
    "type": "deposit",
    "name": "Моя копилка",
    "variant": "Пополнение",
@@ -1903,12 +2217,12 @@
    "promo": false,
    "note": null,
    "source": "https://www.psbank.ru/personal/saving/mymoneybox",
-   "id": "psb|deposit|моя-копилка|пополнение|premium"
+   "id": "psb|deposit|моя-копилка|пополнение|both"
   },
   {
    "bank": "psb",
-   "tier": "premium",
-   "tierName": "Orange Premium Club",
+   "tier": "both",
+   "tierName": "Публичные ставки · OPC и Private",
    "type": "deposit",
    "name": "Вклад в Победу",
    "variant": "Новые деньги · акция",
@@ -1930,12 +2244,12 @@
    "promo": true,
    "note": null,
    "source": "https://www.psbank.ru/personal/saving/vklad-v-pobedu",
-   "id": "psb|deposit|вклад-в-победу|новые-деньги-акция|premium"
+   "id": "psb|deposit|вклад-в-победу|новые-деньги-акция|both"
   },
   {
    "bank": "psb",
-   "tier": "premium",
-   "tierName": "Orange Premium Club",
+   "tier": "both",
+   "tierName": "Публичные ставки · OPC и Private",
    "type": "deposit",
    "name": "Стабильный доход",
    "variant": "Выплата ежемесячно",
@@ -1953,12 +2267,12 @@
    "promo": false,
    "note": null,
    "source": "https://www.psbank.ru/personal/saving/stabilnyi-dokhod",
-   "id": "psb|deposit|стабильный-доход|выплата-ежемесячно|premium"
+   "id": "psb|deposit|стабильный-доход|выплата-ежемесячно|both"
   },
   {
    "bank": "psb",
-   "tier": "premium",
-   "tierName": "Orange Premium Club",
+   "tier": "both",
+   "tierName": "Публичные ставки · OPC и Private",
    "type": "deposit",
    "name": "Мой доход",
    "variant": "В офисе",
@@ -1977,12 +2291,12 @@
    "promo": false,
    "note": "Без условия новых денег. Онлайн на 0,2 п.п. ниже. Досрочно после 90 дней — половина ставки",
    "source": "https://www.psbank.ru/personal/saving/myincome",
-   "id": "psb|deposit|мой-доход|в-офисе|premium"
+   "id": "psb|deposit|мой-доход|в-офисе|both"
   },
   {
    "bank": "psb",
-   "tier": "premium",
-   "tierName": "Orange Premium Club",
+   "tier": "both",
+   "tierName": "Публичные ставки · OPC и Private",
    "type": "deposit",
    "name": "Сильная ставка",
    "variant": "Новые деньги",
@@ -2006,12 +2320,26 @@
    "promo": false,
    "note": "Повышенная ставка — на «новые деньги» (прирост к максимальному остатку за 3 мес.); остальное по базовой. Один вклад на клиента, до 10 млн ₽",
    "source": "https://www.psbank.ru/personal/saving/strong_bid",
-   "id": "psb|deposit|сильная-ставка|новые-деньги|premium"
+   "id": "psb|deposit|сильная-ставка|новые-деньги|both"
   },
   {
    "bank": "psb",
-   "tier": "premium",
-   "tierName": "Orange Premium Club",
+   "tier": "private",
+   "tierName": "Private Banking",
+   "type": "savings",
+   "name": "Накопительный счёт ПСБ Капитал",
+   "rate": 13.5,
+   "guaranteed": 13.5,
+   "accrual": "на ежедневный остаток, капитализация ежемесячно",
+   "capitalization": "monthly",
+   "conditions": "13,5% на весь остаток от 100 тыс. ₽ (ниже — 0,01%), без лимита суммы и условий по тратам. Только для клиентов Private Banking",
+   "source": "https://www.psbank.ru/qpstorage/psb/images/private/banking-products/savings_account_terms_capital_10112026.pdf",
+   "id": "psb|savings|накопительный-счёт-псб-капитал|private"
+  },
+  {
+   "bank": "psb",
+   "tier": "both",
+   "tierName": "Публичные ставки · OPC и Private",
    "type": "savings",
    "source": "https://www.psbank.ru/personal/savingsaccount/accentpercent",
    "name": "Акцент на процент",
@@ -2020,12 +2348,12 @@
    "accrual": "на ежедневный остаток",
    "capitalization": "monthly",
    "conditions": "11–14% при тратах по картам ПСБ от 10 тыс. ₽ в мес. (максимум — от 250 тыс. ₽); для OPC надбавка на остаток до 3 млн ₽; без трат 5%",
-   "id": "psb|savings|акцент-на-процент|premium"
+   "id": "psb|savings|акцент-на-процент|both"
   },
   {
    "bank": "psb",
-   "tier": "premium",
-   "tierName": "Orange Premium Club",
+   "tier": "both",
+   "tierName": "Публичные ставки · OPC и Private",
    "type": "savings",
    "source": "https://www.psbank.ru/personal/savingsaccount/impuls",
    "name": "Импульс",
@@ -2037,12 +2365,12 @@
    "accrual": "ежемесячно с капитализацией",
    "capitalization": "monthly",
    "conditions": "16% первые 2 мес. на сумму до 5 млн ₽ — только новым клиентам (без счетов и вкладов в ПСБ 180 дней), далее 9%",
-   "id": "psb|savings|импульс|premium"
+   "id": "psb|savings|импульс|both"
   },
   {
    "bank": "psb",
-   "tier": "premium",
-   "tierName": "Orange Premium Club",
+   "tier": "both",
+   "tierName": "Публичные ставки · OPC и Private",
    "type": "savings",
    "source": "https://www.psbank.ru/personal/savingsaccount/vektor",
    "name": "Вектор",
@@ -2052,48 +2380,48 @@
    "capitalization": "monthly",
    "conditions": "без условий и лимитов",
    "guaranteed": 13.5,
-   "id": "psb|savings|вектор|premium"
+   "id": "psb|savings|вектор|both"
   }
  ],
  "status": {
   "alfa": {
    "ok": true,
-   "at": "2026-11-26T11:33:48.695Z",
-   "count": 5,
+   "at": "2026-12-02T13:13:22.617Z",
+   "count": 8,
    "warnings": [
-    "ручное обновление от 26.11.2026"
+    "ручное обновление от 02.12.2026"
    ],
-   "lastOk": "2026-11-26"
+   "lastOk": "2026-12-02"
   },
   "tbank": {
    "ok": true,
-   "at": "2026-11-26T11:33:49.371Z",
+   "at": "2026-12-02T13:13:23.261Z",
    "count": 4,
-   "lastOk": "2026-11-26"
+   "lastOk": "2026-12-02"
   },
   "vtb": {
    "ok": true,
-   "at": "2026-11-26T11:33:51.297Z",
-   "count": 5,
-   "lastOk": "2026-11-26"
+   "at": "2026-12-02T13:13:25.024Z",
+   "count": 7,
+   "lastOk": "2026-12-02"
   },
   "gpb": {
    "ok": true,
-   "at": "2026-11-26T11:33:53.425Z",
+   "at": "2026-12-02T13:13:26.478Z",
    "count": 5,
-   "lastOk": "2026-11-26"
-  },
-  "psb": {
-   "ok": true,
-   "at": "2026-11-26T11:34:04.205Z",
-   "count": 9,
-   "lastOk": "2026-11-26"
+   "lastOk": "2026-12-02"
   },
   "sber": {
    "ok": true,
-   "at": "2026-11-26T11:34:06.970Z",
-   "count": 6,
-   "lastOk": "2026-11-26"
+   "at": "2026-12-02T13:13:33.005Z",
+   "count": 9,
+   "lastOk": "2026-12-02"
+  },
+  "psb": {
+   "ok": true,
+   "at": "2026-12-02T13:13:41.869Z",
+   "count": 14,
+   "lastOk": "2026-12-02"
   }
  },
  "seen": {
@@ -2130,7 +2458,45 @@
   "psb|deposit|сильная-ставка|новые-деньги|premium": "baseline",
   "psb|savings|акцент-на-процент|premium": "baseline",
   "psb|savings|импульс|premium": "baseline",
-  "psb|savings|вектор|premium": "baseline"
+  "psb|savings|вектор|premium": "baseline",
+  "sber|deposit|управляй-премиум|пополнение-и-снятие|private": "baseline",
+  "sber|deposit|сбервклад-премиум|с-пополнением|private": "baseline",
+  "sber|deposit|сбервклад-премиум|без-пополнения|private": "baseline",
+  "sber|deposit|ключевой-лидер|плавающая-ставка|both": "baseline",
+  "sber|deposit|лучший-премиум|новые-деньги|both": "baseline",
+  "sber|savings|накопительный-счёт-премиум|both": "baseline",
+  "vtb|deposit|втб-вклад|новые-деньги|private": "baseline",
+  "vtb|deposit|втб-вклад|с-пополнением|both": "baseline",
+  "vtb|deposit|втб-вклад|без-условий|both": "baseline",
+  "vtb|savings|накопительный-втб-счёт|private": "baseline",
+  "tbank|deposit|смартвклад|пополнение-в-любое-время|both": "baseline",
+  "tbank|deposit|смартвклад|пополнение-30-дней|both": "baseline",
+  "alfa|deposit|альфа-вклад-ключевой|плавающая-ставка|private": "baseline",
+  "alfa|deposit|альфа-вклад-ключевой|плавающая-ставка|premium": "baseline",
+  "alfa|deposit|альфа-вклад|без-пополнения-и-снятия|both": "baseline",
+  "alfa|deposit|альфа-вклад-максимальный|без-пополнения|both": "baseline",
+  "alfa|deposit|альфа-вклад-без-пролонгации|только-а-клуб-от-5-млн|private": "baseline",
+  "alfa|deposit|альфа-вклад-новые-деньги|новые-деньги|private": "baseline",
+  "alfa|deposit|альфа-вклад-новые-деньги|новые-деньги|premium": "baseline",
+  "alfa|savings|альфа-счёт|both": "baseline",
+  "psb|deposit|псб-опциональный|private-пополнение-и-снятие|private": "baseline",
+  "psb|deposit|псб-проценты-вперёд|private-проценты-сразу|private": "baseline",
+  "psb|deposit|псб-ежемесячный-доход|private-выплата-ежемесячно|private": "baseline",
+  "psb|deposit|псб-классический|private-пополнение-30-дней|private": "baseline",
+  "psb|deposit|мои-возможности|пополнение-и-снятие|both": "baseline",
+  "psb|deposit|моя-копилка|пополнение|both": "baseline",
+  "psb|deposit|вклад-в-победу|новые-деньги-акция|both": "baseline",
+  "psb|deposit|стабильный-доход|выплата-ежемесячно|both": "baseline",
+  "psb|deposit|мой-доход|в-офисе|both": "baseline",
+  "psb|deposit|сильная-ставка|новые-деньги|both": "baseline",
+  "psb|savings|накопительный-счёт-псб-капитал|private": "baseline",
+  "psb|savings|акцент-на-процент|both": "baseline",
+  "psb|savings|импульс|both": "baseline",
+  "psb|savings|вектор|both": "baseline",
+  "psb|deposit|псб-опциональный|пополнение-и-снятие|private": "baseline",
+  "psb|deposit|псб-проценты-вперёд|проценты-сразу|private": "baseline",
+  "psb|deposit|псб-ежемесячный-доход|выплата-ежемесячно|private": "baseline",
+  "psb|deposit|псб-классический|пополнение-30-дней|private": "baseline"
  },
  "baselineDate": "2026-11-26",
  "changes": [],
@@ -2140,77 +2506,33 @@
    "kind": "deposit",
    "title": "Короткий срок · 2–3 мес",
    "why": "Самая высокая ставка, если деньги понадобятся через 2–3 месяца.",
-   "id": "psb|deposit|сильная-ставка|новые-деньги|premium",
+   "id": "psb|deposit|псб-классический|пополнение-30-дней|private",
    "term": 3,
-   "rate": 14.4
+   "rate": 14.5
   },
   {
    "kind": "deposit",
    "title": "Оптимум · 4–6 мес",
    "why": "Фиксирует ставку на полгода — полезно, если ключевую начнут снижать.",
-   "id": "psb|deposit|мой-доход|в-офисе|premium",
+   "id": "psb|deposit|сильная-ставка|новые-деньги|both",
    "term": 6,
-   "rate": 14.4
+   "rate": 14.5
   },
   {
    "kind": "deposit",
    "title": "Без «новых денег»",
    "why": "Можно открыть на деньги, которые уже лежат в этом банке.",
-   "id": "tbank|deposit|смартвклад|пополнение-30-дней|premium",
-   "term": 4,
-   "rate": 14
+   "id": "psb|deposit|мой-доход|в-офисе|both",
+   "term": 6,
+   "rate": 14.4
   },
   {
    "kind": "savings",
    "title": "Накопительный без условий",
    "why": "Деньги доступны в любой день, без трат по карте и промо-периодов.",
-   "id": "psb|savings|вектор|premium",
+   "id": "psb|savings|вектор|both",
    "term": null,
    "rate": 13.5
-  }
- ],
- "positionViews": [
-  {
-   "id": "sber-sa",
-   "kind": "savings",
-   "productId": "sber|savings|накопительный-счёт-премиум|premium",
-   "userRate": 13,
-   "publicRate": 13,
-   "guaranteed": 8.4,
-   "current": 13
-  },
-  {
-   "id": "sbmm",
-   "kind": "fund",
-   "ticker": "SBMM",
-   "current": 13.862596323834458,
-   "y7": 14.036292018128266,
-   "y90": 14.076891346550472
-  },
-  {
-   "id": "akmm",
-   "kind": "fund",
-   "ticker": "AKMM",
-   "current": 13.49901993416928,
-   "y7": 14.63155826291927,
-   "y90": 13.733998903322131
-  },
-  {
-   "id": "tbank-sa",
-   "kind": "savings",
-   "productId": "tbank|savings|накопительный-счёт|premium",
-   "userRate": 11,
-   "publicRate": 9,
-   "guaranteed": 9,
-   "current": 11
-  },
-  {
-   "id": "tmon",
-   "kind": "fund",
-   "ticker": "TMON",
-   "current": 12.552736288565,
-   "y7": 12.412749423997568,
-   "y90": 12.817214838406723
   }
  ]
 }

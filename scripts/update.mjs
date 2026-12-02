@@ -8,7 +8,8 @@ import { fetchTbank } from "./banks/tbank.mjs";
 import { fetchAlfa } from "./banks/alfa.mjs";
 import { fetchGpb } from "./banks/gpb.mjs";
 import { fetchPsb } from "./banks/psb.mjs";
-import { highlights, positionViews } from "./derive.mjs";
+import { highlights } from "./derive.mjs";
+import { TIERS } from "./tiers.mjs";
 
 const cfg = readJSON(CONFIG_PATH);
 const prev = fs.existsSync(DATA_PATH) ? readJSON(DATA_PATH) : null;
@@ -68,6 +69,7 @@ async function main() {
   const order = Object.fromEntries(cfg.banks.map((b, i) => [b.id, i]));
   products = products.map(p => {
     const q = { ...p };
+    if (!TIERS.includes(q.tier)) q.tier = "premium"; // every product is premium, private or both
     if (q.type === "savings" && q.guaranteed == null) q.guaranteed = q.rate;
     if (q.type === "deposit") q.rates = Object.fromEntries(Object.entries(q.rates || {}).filter(([m, v]) => +m <= 12 && v != null).sort((a, b) => a[0] - b[0]));
     for (const k of ["conditions", "note", "accrual"]) if (typeof q[k] === "string") q[k] = q[k].replace(/(\d)\.(\d+)(?=\s?%)/g, "$1,$2"); // ru decimal comma
@@ -78,7 +80,9 @@ async function main() {
   // first-seen + rate-change tracking
   const seen = { ...(prev?.seen || {}) };
   const baseline = !prev;
-  for (const p of products) if (!seen[p.id]) seen[p.id] = baseline ? "baseline" : today;
+  // RESET_SEEN=1: product ids changed for a reason other than a bank launch (e.g. the 2026-12-02 tier split) — don't flag them as new
+  const reseed = process.env.RESET_SEEN === "1";
+  for (const p of products) if (!seen[p.id]) seen[p.id] = baseline || reseed ? "baseline" : today;
   const changes = [...(prev?.changes || [])].filter(c => c.date !== today);
   if (prev) {
     const old = Object.fromEntries((prev.products || []).map(p => [p.id, p]));
@@ -86,19 +90,18 @@ async function main() {
       const o = old[p.id];
       if (!o || p.stale) continue;
       if (p.type === "deposit") for (const [m, v] of Object.entries(p.rates)) { const ov = o.rates?.[m]; if (ov != null && ov !== v) changes.push({ date: today, id: p.id, bank: p.bank, name: `${p.name} · ${p.variant}`, term: +m, from: ov, to: v }); }
-      else if (o.rate !== p.rate || o.guaranteed !== p.guaranteed) changes.push({ date: today, id: p.id, bank: p.bank, name: p.name, term: null, from: o.guaranteed ?? o.rate, to: p.guaranteed ?? p.rate });
+      else if ((o.guaranteed ?? o.rate) !== (p.guaranteed ?? p.rate)) changes.push({ date: today, id: p.id, bank: p.bank, name: p.name, term: null, from: o.guaranteed ?? o.rate, to: p.guaranteed ?? p.rate });
     }
   }
 
   const data = {
     updated: new Date().toISOString(), date: today, refAmount: ref, terms: cfg.terms, focusTerms: cfg.focusTerms,
-    banks: cfg.banks, positions: cfg.positions,
+    banks: cfg.banks,
     keyRate: kr, rusfar: rf, funds, products, status, seen, baselineDate: prev?.baselineDate || today,
     changes: changes.filter(c => (Date.parse(today) - Date.parse(c.date)) / 864e5 <= 45).slice(-200),
     notes: prev?.notes || [],
   };
   data.highlights = highlights(data);
-  data.positionViews = positionViews(data);
   const okBanks = Object.values(status).filter(s => s.ok).length;
   if (okBanks < 3) throw new Error(`only ${okBanks}/6 banks fetched — not publishing`);
   writeJSON(DATA_PATH, data);

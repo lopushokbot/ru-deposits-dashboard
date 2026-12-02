@@ -1,4 +1,4 @@
-// Shared derivations for data.json, used by update.mjs (stored as data.highlights / data.positionViews)
+// Shared derivations for data.json, used by update.mjs (stored as data.highlights)
 // and by notify.mjs (Telegram digest), so the page and the message always show the same picks.
 export const isNewMoney = p => /нов(ые|ых) деньг/i.test(p.variant || "");
 export const realistic = s => s.guaranteed ?? s.rate;
@@ -15,21 +15,8 @@ export function bestDeposit(products, terms, filter = () => true, exclude = new 
   }
   return best;
 }
-export const bestSavings = products => products.filter(p => p.type === "savings").sort((a, b) => realistic(b) - realistic(a))[0];
-
-/** Your positions with today's comparable rate. */
-export function positionViews(data) {
-  return data.positions.map(pos => {
-    if (pos.kind === "fund") {
-      const f = data.funds.find(x => x.ticker === pos.ticker);
-      return { id: pos.id, kind: "fund", ticker: pos.ticker, current: f?.y30 ?? null, y7: f?.y7 ?? null, y90: f?.y90 ?? null };
-    }
-    const m = pos.match || {};
-    const s = data.products.find(x => x.type === "savings" && x.bank === m.bank && (!m.tier || x.tier === m.tier));
-    return { id: pos.id, kind: "savings", productId: s?.id ?? null, userRate: pos.userRate ?? null, publicRate: s?.rate ?? null, guaranteed: s ? realistic(s) : null,
-      current: pos.userRate ?? (s ? realistic(s) : null) };
-  });
-}
+// on equal rates prefer the account more clients can open (not Private-only)
+export const bestSavings = products => products.filter(p => p.type === "savings").sort((a, b) => realistic(b) - realistic(a) || (a.tier === "private") - (b.tier === "private"))[0];
 
 /** 3 deposit picks + best no-conditions savings account. */
 export function highlights(data) {

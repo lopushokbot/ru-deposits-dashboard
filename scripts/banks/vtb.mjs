@@ -1,13 +1,16 @@
-// ВТБ (Привилегия): the official tariff book XLSX («Сборник условий, тарифов и процентных ставок по депозитам»)
-// holds every rate — base grid + package / «Расти с ВТБ» level / salary / «новые деньги» bonuses. Researched 2026-11-26.
-// Pages are SSR and the calculator API 404s from outside; a Chrome UA is required (403 otherwise). Zero-dependency XLSX reader.
-// Privilegia rate = base + package bonus + level «Изумруд» (entry level of «Расти с ВТБ» for Привилегия).
+// ВТБ (Привилегия + Private Banking): the official tariff book XLSX («Сборник условий, тарифов и процентных ставок по депозитам»)
+// holds every rate — base grid + package / «Расти с ВТБ» level / salary / «новые деньги» bonuses. Researched 2026-11-26,
+// Private tier added 2026-12-02. Pages are SSR and the calculator API 404s from outside; a Chrome UA is required (403 otherwise).
+// Привилегия rate = base + package «Привилегия - Мультикарта» bonus + entry level of «Расти с ВТБ. Коммерческие пакеты» («Изумруд»).
+// Private Banking = segment ВИП, which the tariffs equate to package «Прайм +» (own new-money bonus; savings: 30 mln cap,
+// own purchase bonus, level «Private Banking»). Rows identical for both tiers are merged (tier "both").
 import zlib from "node:zlib";
 import { getBuffer } from "../lib.mjs";
+import { mergeTiers } from "../tiers.mjs";
 
 const XLSX_URL = "https://www.vtb.ru/media-files/vtb.ru/sitepages/tarify/chastnim-licam/t_vklady.xlsx";
 const SRC = "https://www.vtb.ru/personal/vklady-i-scheta/";
-const TIER = { tier: "premium", tierName: "Привилегия" };
+const NAMES = { premium: "Привилегия", private: "Private Banking (Прайм +)", both: "Привилегия · Private" };
 
 // ---------- Minimal ZIP reader (central directory) ----------
 function unzip(buf) {
@@ -120,15 +123,19 @@ function parseVtbVklad(rows) {
   return { effective, base, bonus };
 }
 
-function privilegiaGrid(v, { level = 'Изумруд', pkg = 'Привилегия - Мультикарта' } = {}) {
+// Keys in the bonus tables carry extra text («Изумруд», «Прайм +», «Золото» («Серебряный» до …)) — match loosely.
+const findKey = (obj, re) => Object.keys(obj || {}).find(k => re.test(k));
+function tierGrid(v, { level = /Изумруд/, pkg = /^Привилегия/ } = {}) {
   const out = [];
   const b = v.bonus, add = (o, cur, g, t) => (o?.[cur]?.[g]?.[t] ?? 0);
+  const P = k => b[k][findKey(b[k], pkg)], L = b.level[findKey(b.level, level)];
+  if (!findKey(b.package, pkg) || !L) throw new Error(`VTB XLSX: package ${pkg} or level ${level} not found — layout changed`);
   for (const x of v.base) {
-    const pk = add(b.package[pkg], x.currency, x.group, x.term);
-    const lv = x.currency === 'RUB' ? add(b.level[level], 'RUB', x.group, x.term) : 0;
-    const sal = add(b.salaryPension[pkg], x.currency, x.group, x.term);
+    const pk = add(P('package'), x.currency, x.group, x.term);
+    const lv = x.currency === 'RUB' ? add(L, 'RUB', x.group, x.term) : 0;
+    const sal = add(P('salaryPension'), x.currency, x.group, x.term);
     const nd = add(b.newDepositor.all, 'RUB', x.group, x.term);
-    const nm = add(b.newMoney[pkg], x.currency, x.group, x.term);
+    const nm = add(P('newMoney'), x.currency, x.group, x.term);
     const r2 = (n) => Math.round(n * 100) / 100;
     out.push({ ...x, standard: x.rate, privBase: r2(x.rate + pk + lv), privSalary: r2(x.rate + pk + lv + sal), privNewDepositor: x.currency === 'RUB' ? r2(x.rate + nd) : null, privNewMoney: r2(x.rate + nm) });
   }
@@ -151,11 +158,17 @@ function parseSavings(rows) {
       (res[pkg] ||= {})[mode] = { welcome: parseFloat(m[1].replace(',', '.')), base: parseFloat(m[2].replace(',', '.')), capRub: B.replace(/^от 1 000,00 до /, '').replace(/ \(включительно\)/, '') };
     }
     if (/^5 Для клиентов/.test(B)) {
-      const seg = B.split(/- для /).find((s) => /Привилегия/.test(s)) || '';
-      res.purchaseBonusPrivilegia = [...seg.matchAll(/от ([\d\s]+),00 руб\.\d*\s*–\s*надбавка к базовой ставке \+\s*([\d,]+)%/g)].map((x) => ({ minSpendRub: +x[1].replace(/\s/g, ''), bonus: parseFloat(x[2].replace(',', '.')) }));
+      const segs = B.split(/- для /);
+      const bonuses = (seg = '') => [...seg.matchAll(/от ([\d\s]+),00 руб\.\d*\s*–\s*надбавка к базовой ставке \+\s*([\d,]+)%/g)].map((x) => ({ minSpendRub: +x[1].replace(/\s/g, ''), bonus: parseFloat(x[2].replace(',', '.')) }));
+      res.purchaseBonusPrivilegia = bonuses(segs.find((s) => /Привилегия/.test(s)));
+      res.purchaseBonusVip = bonuses(segs.find((s) => /^клиентов сегмента ВИП/.test(s)));
     }
     if (/^4 Для клиентов/.test(B)) { const x = B.match(/\+([\d,]+)% годовых к базовой ставке/); if (x) res.salaryPensionBonus = parseFloat(x[1].replace(',', '.')); }
-    if (/^6 Надбавка за уровень/.test(B)) { const x = B.match(/«Изумруд»\*+ - надбавка к базовой ставке \+\s*([\d,]+)%/); if (x) res.levelBonusPrivilegia = parseFloat(x[1].replace(',', '.')); }
+    if (/^6 Надбавка за уровень/.test(B)) {
+      const lv = (re) => { const x = B.match(re); return x ? parseFloat(x[1].replace(',', '.')) : null; };
+      res.levelBonusPrivilegia = lv(/«Изумруд»\**\s*-\s*надбавка к базовой ставке \+\s*([\d,]+)%/);
+      res.levelBonusPrivate = lv(/«Private Banking»\**\s*-\s*надбавка к базовой ставке \+\s*([\d,]+)%/);
+    }
   }
   return res;
 }
@@ -200,22 +213,31 @@ export async function fetchVtb({ refAmount = 3e6, keyRate = null } = {}) {
   const need = ["ВТБ-Вклад", "Накопительный ВТБ-Счет", "ВТБ-Вклад Ключевой Привилегия"];
   for (const s of need) if (!sheets[s]) throw new Error(`VTB XLSX: sheet «${s}» missing — layout changed`);
   const vk = parseVtbVklad(sheets["ВТБ-Вклад"]());
-  const grid = privilegiaGrid(vk);
-  const amounts = [...new Set(grid.map(x => x.minAmount))].sort((a, b) => a - b);
-  const amt = amounts.filter(a => a <= refAmount).at(-1) ?? amounts[0];
-  const sel = (g, payout = "atMaturity") => grid.filter(x => x.currency === "RUB" && x.group === g && x.payout === payout && x.channel === "online" && x.minAmount === amt);
   const eff = s => { const m = String(s || "").match(/(\d\d)\.(\d\d)\.(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
-  const out = [];
-  const base = { bank: "vtb", ...TIER, type: "deposit", name: "ВТБ-Вклад", payout: "end", withdraw: "нет", minAmount: 10000, source: SRC, effectiveFrom: eff(vk.effective) };
-  const nt = sel("noTopUp");
-  const g0 = toGrid(nt, "privBase");
-  if (!Object.keys(g0).length || Object.values(g0).some(v => !(v > 1 && v < 30))) throw new Error("VTB: Привилегия grid empty or implausible");
-  const sal = toGrid(nt, "privSalary"), nd = toGrid(nt, "privNewDepositor");
-  out.push({ ...base, variant: "Без условий", rates: g0, topup: "нет",
-    note: `С зарплатой/пенсией в ВТБ: ${Object.entries(sal).filter(([m]) => +m <= 6).map(([m, v]) => `${m} мес ${v}%`).join(", ")}. Новый вкладчик (нет вкладов 180 дней): до ${Math.max(...Object.values(nd))}%` });
-  out.push({ ...base, variant: "Новые деньги", rates: toGrid(nt, "privNewMoney"), baseRates: g0, topup: "нет", note: "Надбавка «Новые деньги» — на прирост средств в ВТБ" });
-  const tu = toGrid(sel("topUp"), "privBase");
-  if (Object.keys(tu).length) out.push({ ...base, variant: "С пополнением", rates: tu, topup: "да" });
+  const base = { bank: "vtb", type: "deposit", name: "ВТБ-Вклад", payout: "end", withdraw: "нет", minAmount: 10000, source: SRC, effectiveFrom: eff(vk.effective) };
+  let refTier = null;
+
+  // ВТБ-Вклад for one tier (package + entry level of «Расти с ВТБ. Коммерческие пакеты»)
+  const deposits = (opts, label) => {
+    const grid = tierGrid(vk, opts);
+    const amounts = [...new Set(grid.map(x => x.minAmount))].sort((a, b) => a - b);
+    const amt = amounts.filter(a => a <= refAmount).at(-1) ?? amounts[0];
+    refTier = amt;
+    const sel = (g, payout = "atMaturity") => grid.filter(x => x.currency === "RUB" && x.group === g && x.payout === payout && x.channel === "online" && x.minAmount === amt);
+    const nt = sel("noTopUp");
+    const g0 = toGrid(nt, "privBase");
+    if (!Object.keys(g0).length || Object.values(g0).some(v => !(v > 1 && v < 30))) throw new Error(`VTB: ${label} grid empty or implausible`);
+    const sal = toGrid(nt, "privSalary"), nd = toGrid(nt, "privNewDepositor");
+    const out = [{ ...base, variant: "Без условий", rates: g0, topup: "нет",
+      note: `С зарплатой/пенсией в ВТБ: ${Object.entries(sal).filter(([m]) => +m <= 6).map(([m, v]) => `${m} мес ${v}%`).join(", ")}. Новый вкладчик (нет вкладов 180 дней): до ${Math.max(...Object.values(nd))}%. На уровне «Бриллиант» «Расти с ВТБ» — ещё +0,6 п.п.` },
+      { ...base, variant: "Новые деньги", rates: toGrid(nt, "privNewMoney"), baseRates: g0, topup: "нет", note: "Надбавка «Новые деньги» — на прирост средств в ВТБ за 90 дней" }];
+    const tu = toGrid(sel("topUp"), "privBase");
+    if (Object.keys(tu).length) out.push({ ...base, variant: "С пополнением", rates: tu, topup: "да" });
+    return out;
+  };
+  const prem = deposits({ pkg: /^Привилегия/, level: /Изумруд/ }, "Привилегия");
+  let priv = [];
+  try { priv = deposits({ pkg: /Прайм/, level: /Изумруд/ }, "Прайм +"); } catch (e) { /* Private grid optional — merged rows stay premium */ }
 
   try {
     const k = parseKlyuchevoy(sheets["ВТБ-Вклад Ключевой Привилегия"](), keyRate);
@@ -223,20 +245,28 @@ export async function fetchVtb({ refAmount = 3e6, keyRate = null } = {}) {
     const ka = [...new Set(rows.map(r => r.minAmount))].sort((a, b) => a - b);
     const a = ka.filter(x => x <= refAmount).at(-1) ?? ka[0];
     const g = Object.fromEntries(rows.filter(r => r.minAmount === a && TERMS.includes(r.term) && r.rate != null).map(r => [r.term.replace("m", ""), r.rate]));
-    if (Object.keys(g).length) out.push({ ...base, name: "ВТБ-Вклад Ключевой", variant: "Плавающая ставка", rates: g, topup: "нет", floating: true, minAmount: 500000,
+    // «Ключевой Привилегия» is sold to Привилегия/Мультикарта package holders only — no Private row
+    if (Object.keys(g).length) prem.push({ ...base, name: "ВТБ-Вклад Ключевой", variant: "Плавающая ставка", rates: g, topup: "нет", floating: true, minAmount: 500000,
       spreads: Object.fromEntries(rows.filter(r => r.minAmount === a).map(r => [r.term.replace("m", ""), r.spread])),
-      note: "Ставка = ключевая ставка ЦБ + фиксированный спред, пересчитывается при изменении ключевой", effectiveFrom: eff(k.effective) });
+      note: "Ставка = ключевая ставка ЦБ + фиксированный спред, пересчитывается при изменении ключевой. Только для пакетов «Привилегия» и «Мультикарта»", effectiveFrom: eff(k.effective) });
   } catch (e) { /* floating deposit is optional */ }
 
   const s = parseSavings(sheets["Накопительный ВТБ-Счет"]());
-  const p = s.privilegia?.minBalance;
-  if (p) {
-    const buy = Math.max(0, ...(s.purchaseBonusPrivilegia || []).map(x => x.bonus));
-    const max = Math.round((p.base + (s.salaryPensionBonus || 0) + buy + (s.levelBonusPrivilegia || 0)) * 100) / 100;
-    out.push({ bank: "vtb", ...TIER, type: "savings", name: "Накопительный ВТБ-Счёт", rate: Math.max(max, p.welcome), guaranteed: p.base,
+  const capMln = c => (Math.round(parseFloat(String(c).replace(/\s/g, "").replace(",", ".")) / 1e6) || "?").toLocaleString("ru-RU");
+  const savings = (p, buyList, level, levelName) => {
+    if (!p) return null;
+    const buy = Math.max(0, ...(buyList || []).map(x => x.bonus));
+    const buyMin = (buyList || []).find(x => x.bonus === buy)?.minSpendRub;
+    const max = Math.round((p.base + (s.salaryPensionBonus || 0) + buy + (level || 0)) * 100) / 100;
+    if (!(p.base > 1 && p.base < 30) || !(max < 30)) throw new Error("VTB savings: implausible rates");
+    return { bank: "vtb", type: "savings", name: "Накопительный ВТБ-Счёт", rate: Math.max(max, p.welcome), guaranteed: p.base,
       promoRate: p.welcome, promoMonths: 2, accrual: "на минимальный остаток за месяц", capitalization: "monthly",
-      conditions: `${p.welcome}% первые 2 мес. — если 180 дней в ВТБ было < 1 000 ₽ на вкладах и счетах. Далее ${p.base}% база; до ${max}%: +${s.salaryPensionBonus}% зарплата/пенсия, +${buy}% покупки от 100 тыс. ₽/мес, +${s.levelBonusPrivilegia}% за уровень. Надбавки на сумму до ${(Math.round(parseFloat(String(p.capRub).replace(/\s/g, "").replace(",", ".")) / 1e6) || "?").toLocaleString("ru-RU")} млн ₽`,
-      source: SRC, effectiveFrom: eff(s.effective) });
-  }
-  return { products: out, meta: { refTier: amt } };
+      conditions: `${p.welcome}% первые 2 мес. — если 180 дней в ВТБ было < 1 000 ₽ на вкладах и счетах. Далее ${p.base}% база; до ${max}%: +${s.salaryPensionBonus}% зарплата/пенсия, +${buy}% покупки от ${buyMin ? (buyMin / 1e3).toLocaleString("ru-RU") + " тыс." : "?"} ₽/мес, +${level ?? "?"}% за уровень ${levelName}. Надбавки на сумму до ${capMln(p.capRub)} млн ₽`,
+      source: SRC, effectiveFrom: eff(s.effective) };
+  };
+  const sp = savings(s.privilegia?.minBalance, s.purchaseBonusPrivilegia, s.levelBonusPrivilegia, "«Изумруд»");
+  const sv = savings(s.vip?.minBalance, s.purchaseBonusVip, s.levelBonusPrivate, "«Private Banking»");
+  if (sp) prem.push(sp);
+  if (sv) priv.push(sv);
+  return { products: mergeTiers(prem, priv, NAMES), meta: { refTier } };
 }
