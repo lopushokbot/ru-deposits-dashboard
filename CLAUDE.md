@@ -10,7 +10,7 @@ Apple-style static dashboard of deposit (≤ 12 months, focus 2–6) and savings
 | GitHub | https://github.com/lopushokbot/ru-deposits-dashboard (**public**, by Sema's choice 2026-11-26; no personal data since positions were removed 2026-12-02 — older commits still contain the position names/rates) |
 | Local | `/Users/iibot/ru-deposits-dashboard/` (outside ~/Documents — TCC blocks launchd there) |
 | Schedule | **Weekly, Thursday 08:30 Dubai** (Sema, 2026-11-26). LaunchAgent `com.lopushokbot.ru-deposits` → `run.sh`; hourly ticks ask `scripts/schedule.mjs` what is due (catch-up if the Mac slept; failed Telegram send retried alone) |
-| Telegram | Digest to Sema's DM after each weekly update: shared bot token `~/.claude/channels/telegram/.env`, chat id in local `.env` (`TELEGRAM_CHAT_ID`, chmod 600, gitignored — repo is public) |
+| Telegram | Digest to Sema's DM after each weekly update: shared bot token `~/hub/secrets/.env`, chat id in local `.env` (`TELEGRAM_CHAT_ID`, chmod 600, gitignored — repo is public) |
 
 ## Files
 
