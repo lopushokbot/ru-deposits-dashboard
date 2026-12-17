@@ -24,3 +24,6 @@ The page keeps the last good data for that bank, greys it out and names it in th
 - 2026-12-02 — Sema's positions removed (page, Telegram, config). Private Banking tiers added for every bank that publishes them: Сбер (level 6), ВТБ (Прайм +/ВИП), Т-Банк (already), Альфа (А-Клуб, manual), ПСБ (PDF tariffs); ГПБ has no public Private grid (note). Tier filter on chart/tables. Fixed VTB level parsing after the 01.12 tariff rename; savings changes are logged only when the shown rate changes.
 - 2026-11-26 — Weekly schedule (Thu 08:30 Dubai) + Telegram digest to Sema's DM.
 - 2026-11-26 — v1 built. Six banks, 34 products, ~20 s run. Альфа manual (anti-bot). Key rate 14%, RUSFAR 13.95%.
+
+## Changelog
+- 2026-12-17 — Secrets moved to the one file `~/hub/secrets/.env` (hub step 5); old project .env deleted. Backups of changed files: ~/hub/archive/step5-backup-2026-12-17/.

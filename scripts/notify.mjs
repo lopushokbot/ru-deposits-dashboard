@@ -1,5 +1,5 @@
 // Weekly Telegram digest → Sema's DM via the shared bot (same bot and chat as airbnb-pricing-watch / defi-smm).
-// Token: ~/.claude/channels/telegram/.env (TELEGRAM_BOT_TOKEN). Chat: ./.env TELEGRAM_CHAT_ID (gitignored, chmod 600).
+// Token: ~/hub/secrets/.env (TELEGRAM_BOT_TOKEN). Chat: `~/hub/secrets/.env` TELEGRAM_CHAT_ID (gitignored, chmod 600).
 // Usage: node scripts/notify.mjs [--dry]   (--dry prints the message instead of sending)
 import fs from "node:fs";
 import path from "node:path";
@@ -57,11 +57,11 @@ export function buildMessage(d) {
 }
 
 async function send(text) {
-  const shared = readEnv(path.join(os.homedir(), ".claude/channels/telegram/.env"));
-  const local = readEnv(path.join(ROOT, ".env"));
+  const shared = readEnv(path.join(os.homedir(), "hub/secrets/.env"));   // one secrets file (hub step 5)
+  const local = shared;
   const token = local.TELEGRAM_BOT_TOKEN || shared.TELEGRAM_BOT_TOKEN;
   const chat = local.TELEGRAM_CHAT_ID;
-  if (!token || !chat) throw new Error("Telegram token or TELEGRAM_CHAT_ID missing (.env)");
+  if (!token || !chat) throw new Error("Telegram token or TELEGRAM_CHAT_ID missing (~/hub/secrets/.env)");
   let last;
   for (let i = 0; i < 6; i++) {
     try {
