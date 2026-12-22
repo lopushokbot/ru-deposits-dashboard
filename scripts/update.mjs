@@ -83,14 +83,20 @@ async function main() {
   // RESET_SEEN=1: product ids changed for a reason other than a bank launch (e.g. the 2026-12-02 tier split) — don't flag them as new
   const reseed = process.env.RESET_SEEN === "1";
   for (const p of products) if (!seen[p.id]) seen[p.id] = baseline || reseed ? "baseline" : today;
-  const changes = [...(prev?.changes || [])].filter(c => c.date !== today);
+  const changes = [...(prev?.changes || [])];
+  // a second run on the same day keeps the day's earlier changes: same product + term → one row, original "from", latest "to"
+  const addChange = c => {
+    const i = changes.findIndex(x => x.date === c.date && x.id === c.id && x.term === c.term);
+    if (i < 0) return changes.push(c);
+    if (changes[i].from === c.to) changes.splice(i, 1); else changes[i] = { ...changes[i], to: c.to };
+  };
   if (prev) {
     const old = Object.fromEntries((prev.products || []).map(p => [p.id, p]));
     for (const p of products) {
       const o = old[p.id];
       if (!o || p.stale) continue;
-      if (p.type === "deposit") for (const [m, v] of Object.entries(p.rates)) { const ov = o.rates?.[m]; if (ov != null && ov !== v) changes.push({ date: today, id: p.id, bank: p.bank, name: `${p.name} · ${p.variant}`, term: +m, from: ov, to: v }); }
-      else if ((o.guaranteed ?? o.rate) !== (p.guaranteed ?? p.rate)) changes.push({ date: today, id: p.id, bank: p.bank, name: p.name, term: null, from: o.guaranteed ?? o.rate, to: p.guaranteed ?? p.rate });
+      if (p.type === "deposit") for (const [m, v] of Object.entries(p.rates)) { const ov = o.rates?.[m]; if (ov != null && ov !== v) addChange({ date: today, id: p.id, bank: p.bank, name: `${p.name} · ${p.variant}`, term: +m, from: ov, to: v }); }
+      else if ((o.guaranteed ?? o.rate) !== (p.guaranteed ?? p.rate)) addChange({ date: today, id: p.id, bank: p.bank, name: p.name, term: null, from: o.guaranteed ?? o.rate, to: p.guaranteed ?? p.rate });
     }
   }
 
