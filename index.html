@@ -356,7 +356,7 @@ function renderStamp() {
   const bad = st.filter(([, s]) => !s.ok);
   const upd = new Date(DATA.updated).toLocaleString("ru-RU", { timeZone: "Europe/Moscow", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   const warn = bad.length ? ` · <span class="warn">не обновились: ${bad.map(([b]) => esc(bankName(b))).join(", ")}</span>` : "";
-  document.getElementById("stamp").innerHTML = `<strong>Обновлено ${upd} МСК</strong> · расчётная сумма ${rubM(DATA.refAmount)} · обновляется раз в неделю, по четвергам${warn}`;
+  document.getElementById("stamp").innerHTML = `<strong>Обновлено ${upd} МСК</strong> · расчётная сумма ${rubM(DATA.refAmount)} · обновляется ежедневно${warn}`;
   document.getElementById("footer").textContent = `Вклады и накопительные счета · ${upd} МСК · Не является инвестиционной рекомендацией`;
 }
 

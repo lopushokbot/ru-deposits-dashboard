@@ -1,7 +1,7 @@
 #!/bin/zsh
-# Weekly refresh of the Deposits & Savings dashboard → GitHub Pages → Telegram digest.
-# Due once a week from Thursday 08:30 Dubai (scripts/schedule.mjs). launchd fires at Thu 08:30, at login and every
-# hour; each tick asks schedule.mjs what is due ("update" → scrape + publish + send, "send" → retry delivery only,
+# Daily refresh of the Deposits & Savings dashboard → GitHub Pages; Telegram digest once a week (Thursday).
+# Update due every day from 08:30 Dubai, digest from Thu 08:30 (scripts/schedule.mjs). launchd fires at 08:30, at login and every
+# hour; each tick asks schedule.mjs what is due ("update" → scrape + publish (+ send if the digest is due), "send" → delivery only,
 # "none" → exit). Runs only 08:00–22:59 Dubai, at most 4 attempts a day.
 #   FORCE_RUN=1 ./run.sh               refresh + publish now (no Telegram)
 #   FORCE_RUN=1 FORCE_SEND=1 ./run.sh  refresh + publish + send now
@@ -63,6 +63,8 @@ CA=certs/russian_trusted_root_ca.pem
     fi
     "$NODE" scripts/schedule.mjs mark update
     echo "Published."
+    # scheduled run: the digest goes out only if it is due this week
+    if [ "${FORCE_RUN:-0}" != 1 ] && [ "$("$NODE" scripts/schedule.mjs check)" != send ]; then SEND=0; fi
   fi
   if [ "$SEND" = 1 ]; then
     if "$NODE" scripts/notify.mjs; then
